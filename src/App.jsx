@@ -1,6 +1,12 @@
+import ComponentPreview from './pages/ComponentPreview.jsx'
 import TokenPreview from './pages/TokenPreview.jsx'
 
-// Stage 1 shows the design tokens. Stage 4 replaces this with the real page.
+// Temporary page for checking tokens and components. Stage 4 replaces it with the real page.
 export default function App() {
-  return <TokenPreview />
+  return (
+    <main id="top">
+      <TokenPreview />
+      <ComponentPreview />
+    </main>
+  )
 }

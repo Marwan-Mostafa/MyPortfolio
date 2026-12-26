@@ -15,7 +15,7 @@ export default defineConfig([
     },
     rules: {
       // ESLint 9 does not see JSX usage, so capitalised component names are skipped.
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
 ])

@@ -20,13 +20,15 @@ src/
   main.jsx              entry point and font imports
   App.jsx               root component
   styles/index.css      design tokens (@theme) and base styles
-  pages/TokenPreview.jsx  temporary page that shows every token
+  components/ui/        Button, Chip, Card, SectionHeading, Field, Pagination
+  hooks/usePagination.js  splits a list into pages
+  pages/                temporary pages that show the tokens and components
 ```
 
 ## Progress
 
 - [x] 1. Setup, fonts, design tokens
-- [ ] 2. UI components
+- [x] 2. UI components
 - [ ] 3. Data files
 - [ ] 4. Header, hero, projects
 - [ ] 5. About, certificates, contact, footer
