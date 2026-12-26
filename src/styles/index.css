@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. Each variable creates Tailwind utilities:
+  --color-ink     -> bg-ink, text-ink, border-ink
+  --font-heading  -> font-heading
+  --radius-card   -> rounded-card
+*/
+@theme {
+  --color-ink: #101b3d;
+  --color-cobalt: #2341d9;
+  --color-paper: #f4f6fa;
+  --color-mist: #d5dcec;
+  --color-slate: #48536e;
+  --color-tint: #e9edf6;
+  --color-control: #6b7591;
+
+  --font-name: 'Bricolage Grotesque', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
