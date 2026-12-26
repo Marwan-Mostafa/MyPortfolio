@@ -22,6 +22,15 @@
 
   --radius-control: 8px;
   --radius-card: 16px;
+
+  --animate-slide-in: slide-in 0.3s ease-out;
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+  }
 }
 
 @layer base {
