@@ -1,0 +1,15 @@
+import portrait from '../assets/profile/portrait.webp'
+
+export const profile = {
+  name: 'Marwan Mostafa',
+  role: 'Frontend developer',
+  intro:
+    'Bridging the gap between design and development by translating Figma designs into pixel-precise, responsive interfaces, powered by modern frontend technologies and well-structured, maintainable code.',
+  about:
+    'I care about how an interface behaves as much as how it looks: clear structure, reusable components, and attention to performance and accessibility. I completed the ALX Africa software engineering programme with a back-end specialisation.',
+  portrait,
+  email: 'marwan.mf.tech@gmail.com',
+  github: 'https://github.com/Marwan-Mostafa',
+  linkedin: 'https://linkedin.com/in/marwanmostafa1/',
+  cvUrl: null, // Add the CV PDF to /public, then set its path here.
+}
