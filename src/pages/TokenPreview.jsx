@@ -7,6 +7,7 @@ const colors = [
   { name: 'slate', hex: '#48536E', className: 'bg-slate', use: 'Secondary text' },
   { name: 'tint', hex: '#E9EDF6', className: 'bg-tint', use: 'Chips, image frames' },
   { name: 'control', hex: '#6B7591', className: 'bg-control', use: 'Input and button borders' },
+  { name: 'danger', hex: '#B42318', className: 'bg-danger', use: 'Form errors' },
 ]
 
 const type = [
@@ -33,10 +34,10 @@ function Section({ title, children }) {
 
 export default function TokenPreview() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-12">
+    <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-12">
       <header className="flex flex-col gap-2">
         <h1 className="font-heading text-4xl font-extrabold">Design tokens</h1>
-        <p className="text-slate">Stage 1 check: colours, fonts and corner radii.</p>
+        <p className="text-slate">Colours, fonts and corner radii.</p>
       </header>
 
       <Section title="Colours">
@@ -78,6 +79,6 @@ export default function TokenPreview() {
           ))}
         </ul>
       </Section>
-    </main>
+    </div>
   )
 }
