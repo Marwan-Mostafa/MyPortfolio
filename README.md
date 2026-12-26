@@ -21,15 +21,17 @@ src/
   App.jsx               root component
   styles/index.css      design tokens (@theme) and base styles
   components/ui/        Button, Chip, Card, SectionHeading, Field, Pagination
+  data/                 all portfolio content: edit text and links here
+  assets/               certificate images and portrait
   hooks/usePagination.js  splits a list into pages
-  pages/                temporary pages that show the tokens and components
+  pages/                temporary pages that show the tokens, components and content
 ```
 
 ## Progress
 
 - [x] 1. Setup, fonts, design tokens
 - [x] 2. UI components
-- [ ] 3. Data files
+- [x] 3. Data files
 - [ ] 4. Header, hero, projects
 - [ ] 5. About, certificates, contact, footer
 - [ ] 6. Dark theme and Arabic
