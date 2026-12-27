@@ -13,5 +13,6 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/marwanmostafa1/',
   // The form ID from formspree.io (the part after /f/). While null, the form opens an email app.
   formspreeId: null,
-  cvUrl: null, // Add the CV PDF to /public, then set its path here.
+  // The file is in /public. BASE_URL keeps the path right if the site is hosted in a sub-folder.
+  cvUrl: `${import.meta.env.BASE_URL}Marwan-Mostafa-CV.pdf`,
 }

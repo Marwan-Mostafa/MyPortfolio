@@ -25,7 +25,7 @@ export default function Hero() {
             Get in touch
           </Button>
           {profile.cvUrl && (
-            <Button variant="text" href={profile.cvUrl} download className="px-3!">
+            <Button variant="text" href={profile.cvUrl} download="Marwan-Mostafa-CV.pdf" className="px-3!">
               <DownloadIcon /> Download CV
             </Button>
           )}
