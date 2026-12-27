@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // The public address of the site, ending without a slash, for example 'https://example.com'.
 // Link previews need it: while it is empty, no canonical link or preview image is added.
-const SITE_URL = ''
+const SITE_URL = 'https://marwan-mostafa.github.io/MyPortfolio'
 
 function linkPreview() {
   return {
@@ -23,5 +23,7 @@ function linkPreview() {
 }
 
 export default defineConfig({
+  // GitHub Pages serves this repository from a sub-folder. Use '/' on your own domain.
+  base: '/MyPortfolio/',
   plugins: [react(), tailwindcss(), linkPreview()],
 })

@@ -8,7 +8,7 @@ export default function FeaturedCertificate({ certificate }) {
   return (
     <Card as="article" className="flex flex-col md:flex-row">
       <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${linkLabel}: ${title}`} className="flex min-w-0 items-center justify-center bg-tint p-4 md:w-80 md:shrink-0">
-        <img src={image} alt={`${title} certificate`} className="h-auto w-full max-w-80" />
+        <img src={image} alt={`${title} certificate`} width="800" height="450" loading="lazy" className="h-auto w-full max-w-80" />
       </a>
 
       <div className="flex flex-col items-start justify-center gap-2 p-5 md:flex-1 md:px-8">

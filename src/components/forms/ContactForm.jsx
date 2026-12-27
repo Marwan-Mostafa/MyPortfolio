@@ -42,6 +42,7 @@ export default function ContactForm() {
       const subject = encodeURIComponent(`Portfolio message from ${values.name}`)
       const body = encodeURIComponent(`${values.message}\n\n${values.name}\n${values.email}`)
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+      setStatus('opened')
       return
     }
 
@@ -60,15 +61,24 @@ export default function ContactForm() {
     }
   }
 
+  // Once an error is showing, it goes away as soon as the field is corrected.
+  function handleChange(event) {
+    const { name } = event.target
+    if (!errors[name]) return
+    const values = Object.fromEntries(new FormData(event.currentTarget))
+    setErrors({ ...errors, [name]: validate(values)[name] })
+  }
+
   const messages = {
     idle: '',
     sending: 'Sending your message.',
     sent: 'Message sent. Thank you.',
+    opened: `Your email app should open with the message. If it does not, write to ${profile.email}.`,
     failed: `The message was not sent. Try again, or email ${profile.email}.`,
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} aria-label="Contact form" className="flex flex-col gap-4 rounded-control bg-paper p-5 text-ink md:p-7">
+    <form noValidate onSubmit={handleSubmit} onChange={handleChange} aria-label="Contact form" className="flex flex-col gap-4 rounded-control bg-paper p-5 text-ink md:p-7">
       {fields.map(({ name, ...field }) => (
         <Field
           key={name}

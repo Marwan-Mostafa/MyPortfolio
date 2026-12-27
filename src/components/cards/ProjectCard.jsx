@@ -9,7 +9,7 @@ export default function ProjectCard({ project }) {
   return (
     <Card as="article" className="flex h-full flex-col lg:min-h-95 lg:flex-row">
       <div className="relative aspect-[16/10] min-w-0 bg-mist lg:aspect-auto lg:flex-1">
-        <img src={image} alt={`Screenshot of the ${name} home page`} width="1200" height="750" className="absolute inset-0 size-full object-cover object-top" />
+        <img src={image} alt={`Screenshot of the ${name} home page`} width="1200" height="750" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
       </div>
 
       <div className="flex flex-col justify-center gap-4 p-5 lg:w-105 lg:p-8">

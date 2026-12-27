@@ -5,7 +5,7 @@ import { ExternalIcon } from '../ui/icons.jsx'
 export default function CertificateCard({ certificate }) {
   const { title, provider, date, image, url, linkLabel } = certificate
   const frame = 'ml-4 block aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-tint p-1'
-  const picture = <img src={image} alt={`${title} certificate`} className="size-full object-contain" />
+  const picture = <img src={image} alt={`${title} certificate`} loading="lazy" className="size-full object-contain" />
   const newTab = { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${linkLabel}: ${title}` }
 
   return (
