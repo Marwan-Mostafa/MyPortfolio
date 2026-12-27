@@ -7,12 +7,12 @@ export default function FeaturedCertificate({ certificate }) {
 
   return (
     <Card as="article" className="flex flex-col md:flex-row">
-      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${linkLabel}: ${title}`} className="flex min-w-0 items-center justify-center bg-tint p-4 md:flex-1 md:p-6">
-        <img src={image} alt={`${title} certificate`} className="h-auto w-full max-w-110" />
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${linkLabel}: ${title}`} className="flex min-w-0 items-center justify-center bg-tint p-4 md:w-80 md:shrink-0">
+        <img src={image} alt={`${title} certificate`} className="h-auto w-full max-w-80" />
       </a>
 
-      <div className="flex flex-col items-start justify-center gap-3 p-[clamp(20px,3vw,40px)] md:flex-1">
-        <h3 className="font-heading text-[26px] leading-tight font-extrabold">{title}</h3>
+      <div className="flex flex-col items-start justify-center gap-2 p-5 md:flex-1 md:px-8">
+        <h3 className="font-heading text-[22px] leading-tight font-extrabold">{title}</h3>
         <p className="leading-relaxed text-slate">
           {description} {provider}, {date}.
         </p>

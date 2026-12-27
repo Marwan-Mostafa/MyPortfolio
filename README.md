@@ -23,7 +23,7 @@ src/
   components/layout/    Header, MobileMenu, Footer
   components/cards/     ProjectCard, CertificateCard, FeaturedCertificate
   components/forms/     ContactForm
-  components/ui/        Button, Chip, Card, SectionHeading, Field, Pagination
+  components/ui/        Button, Chip, Card, Slides, SectionHeading, Field, Pagination
   data/                 all portfolio content: edit text and links here
   assets/               certificate images and portrait
   hooks/                usePagination, useMediaQuery
@@ -33,6 +33,10 @@ src/
 ## Contact form
 
 Set `formspreeId` in `src/data/profile.js` to send messages through [Formspree](https://formspree.io). Without it, the form opens the visitor's email app.
+
+## Link preview
+
+Set `SITE_URL` in `vite.config.js` once the site has an address. That adds the canonical link and the preview image (`public/social-preview.jpg`).
 
 ## Progress
 

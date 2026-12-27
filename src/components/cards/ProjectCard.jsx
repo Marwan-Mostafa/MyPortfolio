@@ -7,13 +7,9 @@ export default function ProjectCard({ project }) {
   const { name, description, stack, image, demoUrl, codeUrl, figmaUrl } = project
 
   return (
-    <Card as="article" className="flex flex-col lg:min-h-95 lg:flex-row">
-      <div className="flex aspect-[16/10] min-w-0 items-center justify-center bg-mist lg:aspect-auto lg:flex-1">
-        {image ? (
-          <img src={image} alt={`Screenshot of ${name}`} className="size-full object-cover" />
-        ) : (
-          <p>{name} screenshot</p>
-        )}
+    <Card as="article" className="flex h-full flex-col lg:min-h-95 lg:flex-row">
+      <div className="relative aspect-[16/10] min-w-0 bg-mist lg:aspect-auto lg:flex-1">
+        <img src={image} alt={`Screenshot of the ${name} home page`} width="1200" height="750" className="absolute inset-0 size-full object-cover object-top" />
       </div>
 
       <div className="flex flex-col justify-center gap-4 p-5 lg:w-105 lg:p-8">

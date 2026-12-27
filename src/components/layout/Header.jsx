@@ -5,9 +5,9 @@ import MobileMenu from './MobileMenu.jsx'
 
 export default function Header() {
   return (
-    <header className="border-b border-mist bg-white">
+    <header className="sticky top-0 z-10 border-b border-mist bg-white">
       <div className="relative mx-auto flex min-h-18 max-w-290 items-center justify-between gap-4 px-5 lg:px-10">
-        <a href="#top" className="flex items-center gap-3 font-name text-[17px] font-bold whitespace-nowrap md:text-[19px]">
+        <a href="#top" className="flex min-h-11 items-center gap-3 font-name text-[17px] font-bold whitespace-nowrap md:text-[19px]">
           <span aria-hidden="true" className="hidden size-9 items-center justify-center rounded-control bg-ink text-[15px] text-white md:flex">
             MM
           </span>
@@ -16,7 +16,7 @@ export default function Header() {
 
         <nav aria-label="Primary" className="hidden gap-8 md:flex">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="flex min-h-11 items-center text-[15px] font-semibold text-slate hover:text-ink">
+            <a key={link.href} href={link.href} className="flex min-h-11 min-w-11 items-center justify-center text-[15px] font-semibold text-slate hover:text-ink">
               {link.label}
             </a>
           ))}
