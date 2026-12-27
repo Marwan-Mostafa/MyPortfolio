@@ -3,8 +3,8 @@ const base =
 
 const variants = {
   primary: 'border border-cobalt bg-cobalt text-white hover:brightness-90',
-  secondary: 'border border-control bg-white text-ink hover:bg-tint',
-  text: 'text-cobalt hover:text-ink',
+  secondary: 'border border-control bg-surface text-ink hover:bg-tint',
+  text: 'text-accent hover:text-ink',
 }
 
 // Renders a link when it has an href (it goes somewhere), otherwise a button (it does something).

@@ -1,25 +1,29 @@
 import { useRef, useState } from 'react'
 import { profile } from '../../data/profile.js'
+import { useLanguage } from '../../i18n/language.js'
 import Button from '../ui/Button.jsx'
 import Field from '../ui/Field.jsx'
 
+// Labels and error messages are in src/i18n/strings.js, keyed by these names.
 const fields = [
-  { name: 'name', label: 'Name', autoComplete: 'name' },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  { name: 'message', label: 'Message', multiline: true },
+  { name: 'name', autoComplete: 'name', dir: 'auto' },
+  { name: 'email', type: 'email', autoComplete: 'email', dir: 'ltr' },
+  { name: 'message', multiline: true, dir: 'auto' },
 ]
 
+// Records which fields are wrong, so the message follows the language.
 function validate(values) {
   const errors = {}
-  if (!values.name.trim()) errors.name = 'Enter your name.'
-  if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = 'Enter an email address, like name@example.com.'
-  if (!values.message.trim()) errors.message = 'Write a message.'
+  if (!values.name.trim()) errors.name = true
+  if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = true
+  if (!values.message.trim()) errors.message = true
   return errors
 }
 
 // With a Formspree ID the form sends the message itself.
 // Without one it opens the visitor's email app, so it never pretends to have sent anything.
 export default function ContactForm() {
+  const { t } = useLanguage()
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const inputs = useRef({})
@@ -39,7 +43,7 @@ export default function ContactForm() {
     }
 
     if (!profile.formspreeId) {
-      const subject = encodeURIComponent(`Portfolio message from ${values.name}`)
+      const subject = encodeURIComponent(t.form.subject(values.name))
       const body = encodeURIComponent(`${values.message}\n\n${values.name}\n${values.email}`)
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
       setStatus('opened')
@@ -71,20 +75,21 @@ export default function ContactForm() {
 
   const messages = {
     idle: '',
-    sending: 'Sending your message.',
-    sent: 'Message sent. Thank you.',
-    opened: `Your email app should open with the message. If it does not, write to ${profile.email}.`,
-    failed: `The message was not sent. Try again, or email ${profile.email}.`,
+    sending: t.form.sending,
+    sent: t.form.sent,
+    opened: t.form.opened(profile.email),
+    failed: t.form.failed(profile.email),
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} onChange={handleChange} aria-label="Contact form" className="flex flex-col gap-4 rounded-control bg-paper p-5 text-ink md:p-7">
+    <form noValidate onSubmit={handleSubmit} onChange={handleChange} aria-label={t.form.label} className="flex flex-col gap-4 rounded-control bg-paper p-5 text-ink md:p-7">
       {fields.map(({ name, ...field }) => (
         <Field
           key={name}
           name={name}
           required
-          error={errors[name]}
+          label={t.form[name]}
+          error={errors[name] && t.form.errors[name]}
           ref={(element) => {
             inputs.current[name] = element
           }}
@@ -96,7 +101,7 @@ export default function ContactForm() {
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
       <Button type="submit" disabled={status === 'sending'} className="min-h-13!">
-        {profile.formspreeId ? 'Send message' : 'Open in email app'}
+        {profile.formspreeId ? t.form.send : t.form.openApp}
       </Button>
 
       <p role="status" className={`text-sm empty:-mt-4 ${status === 'failed' ? 'text-danger' : 'text-slate'}`}>

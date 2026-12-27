@@ -19,7 +19,9 @@ export default function Slides({ pages, page, onChange }) {
     start.current = null
     // Only a clearly sideways movement turns the page, so scrolling is not affected.
     if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return
-    onChange((page + (x < 0 ? 1 : -1) + pages.length) % pages.length)
+    // In right-to-left layouts the next page is on the other side.
+    const forward = (x < 0) !== (document.documentElement.dir === 'rtl')
+    onChange((page + (forward ? 1 : -1) + pages.length) % pages.length)
   }
 
   return (

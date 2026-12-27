@@ -7,8 +7,10 @@ export const projects = [
   {
     id: 'furniro',
     name: 'Furniro',
-    description:
-      'A furniture store built from a Figma design, with reusable components and a modular JavaScript structure.',
+    description: {
+      en: 'A furniture store built from a Figma design, with reusable components and a modular JavaScript structure.',
+      ar: 'متجر أثاث مبني من تصميم Figma، بمكوّنات قابلة لإعادة الاستخدام وبنية JavaScript مقسّمة إلى وحدات.',
+    },
     stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     image: furniro,
     demoUrl: 'https://marwan-mostafa.github.io/pages/home/home.html',
@@ -19,7 +21,7 @@ export const projects = [
   {
     id: 'brainwave',
     name: 'Brainwave',
-    description: 'A responsive landing page for a business consultancy product.',
+    description: { en: 'A responsive landing page for a business consultancy product.', ar: 'صفحة هبوط متجاوبة لمنتج استشارات أعمال.' },
     stack: ['HTML', 'Tailwind CSS'],
     image: brainwave,
     demoUrl: 'https://marwan-mostafa.github.io/Brainwave-website/',
@@ -29,7 +31,7 @@ export const projects = [
   {
     id: 'professional-page',
     name: 'Professional Page',
-    description: 'An Arabic-first landing page for a digital solutions startup.',
+    description: { en: 'An Arabic-first landing page for a digital solutions startup.', ar: 'صفحة هبوط عربية أولًا لشركة ناشئة للحلول الرقمية.' },
     stack: ['HTML', 'Tailwind CSS'],
     image: professionalPage,
     demoUrl: 'https://marwan-mostafa.github.io/professional-landing-page/',

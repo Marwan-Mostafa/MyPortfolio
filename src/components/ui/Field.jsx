@@ -16,7 +16,7 @@ export default function Field({ label, error, multiline = false, ...props }) {
         rows={multiline ? 4 : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="w-full rounded-control border border-control bg-white px-3.5 py-3 text-base text-ink aria-invalid:border-danger"
+        className="w-full rounded-control border border-control bg-surface px-3.5 py-3 text-base text-ink aria-invalid:border-danger"
         {...props}
       />
       {error && (
