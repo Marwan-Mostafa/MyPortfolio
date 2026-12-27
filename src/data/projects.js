@@ -1,3 +1,7 @@
+import brainwave from '../assets/projects/brainwave.webp'
+import furniro from '../assets/projects/furniro.webp'
+import professionalPage from '../assets/projects/professional-page.webp'
+
 // The first project is the featured one. `image` and `figmaUrl` are optional.
 export const projects = [
   {
@@ -6,7 +10,7 @@ export const projects = [
     description:
       'A furniture store built from a Figma design, with reusable components and a modular JavaScript structure.',
     stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
-    image: null,
+    image: furniro,
     demoUrl: 'https://marwan-mostafa.github.io/pages/home/home.html',
     codeUrl: 'https://github.com/Marwan-Mostafa/marwan-mostafa.github.io',
     figmaUrl:
@@ -15,9 +19,9 @@ export const projects = [
   {
     id: 'brainwave',
     name: 'Brainwave',
-    description: 'A responsive landing page for an AI platform.',
+    description: 'A responsive landing page for a business consultancy product.',
     stack: ['HTML', 'Tailwind CSS'],
-    image: null,
+    image: brainwave,
     demoUrl: 'https://marwan-mostafa.github.io/Brainwave-website/',
     codeUrl: 'https://github.com/Marwan-Mostafa/Brainwave-website',
     figmaUrl: null,
@@ -27,7 +31,7 @@ export const projects = [
     name: 'Professional Page',
     description: 'An Arabic-first landing page for a digital solutions startup.',
     stack: ['HTML', 'Tailwind CSS'],
-    image: null,
+    image: professionalPage,
     demoUrl: 'https://marwan-mostafa.github.io/professional-landing-page/',
     codeUrl: 'https://github.com/Marwan-Mostafa/professional-landing-page',
     figmaUrl: null,

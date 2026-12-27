@@ -11,5 +11,7 @@ export const profile = {
   email: 'marwan.mf.tech@gmail.com',
   github: 'https://github.com/Marwan-Mostafa',
   linkedin: 'https://linkedin.com/in/marwanmostafa1/',
+  // The form ID from formspree.io (the part after /f/). While null, the form opens an email app.
+  formspreeId: null,
   cvUrl: null, // Add the CV PDF to /public, then set its path here.
 }

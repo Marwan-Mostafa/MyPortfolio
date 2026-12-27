@@ -36,6 +36,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps headings and focused items clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
   }
 
   body {

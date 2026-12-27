@@ -6,7 +6,7 @@ export default function Hero() {
   const [firstName, lastName] = profile.name.split(' ')
 
   return (
-    <section aria-labelledby="hero-title" className="mx-auto flex max-w-290 flex-col gap-10 px-5 pt-14 pb-18 lg:flex-row lg:items-center lg:justify-between lg:gap-14 lg:px-10">
+    <section aria-labelledby="hero-title" className="mx-auto flex max-w-290 flex-col gap-10 px-5 pt-14 pb-18 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-14 lg:px-10">
       <div className="flex min-w-0 flex-1 flex-col gap-5">
         <h1 id="hero-title" className="font-name text-[clamp(58px,9vw,116px)] leading-[0.95] font-bold tracking-[-0.025em]">
           {firstName} <br />
@@ -36,8 +36,8 @@ export default function Hero() {
         src={profile.portrait}
         alt={`Portrait of ${profile.name}`}
         width="600"
-        height="892"
-        className="aspect-[4/5] h-auto w-full rounded-card object-cover lg:w-95"
+        height="750"
+        className="aspect-[4/5] h-auto w-full max-w-100 rounded-card object-cover md:w-70 md:shrink-0 lg:w-95"
       />
     </section>
   )

@@ -19,15 +19,24 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 src/
   main.jsx              entry point and font imports
   App.jsx               page layout
-  sections/             Hero, Work (Upcoming is a temporary stand-in)
-  components/layout/    Header, MobileMenu
-  components/cards/     ProjectCard
-  components/ui/        Button, Chip, Card, SectionHeading, Field, Pagination
+  sections/             Hero, Work, About, Certificates, Contact
+  components/layout/    Header, MobileMenu, Footer
+  components/cards/     ProjectCard, CertificateCard, FeaturedCertificate
+  components/forms/     ContactForm
+  components/ui/        Button, Chip, Card, Slides, SectionHeading, Field, Pagination
   data/                 all portfolio content: edit text and links here
   assets/               certificate images and portrait
-  hooks/usePagination.js  splits a list into pages
+  hooks/                usePagination, useMediaQuery
   styles/index.css      design tokens (@theme) and base styles
 ```
+
+## Contact form
+
+Set `formspreeId` in `src/data/profile.js` to send messages through [Formspree](https://formspree.io). Without it, the form opens the visitor's email app.
+
+## Link preview
+
+Set `SITE_URL` in `vite.config.js` once the site has an address. That adds the canonical link and the preview image (`public/social-preview.jpg`).
 
 ## Progress
 
@@ -35,7 +44,7 @@ src/
 - [x] 2. UI components
 - [x] 3. Data files
 - [x] 4. Header, hero, projects
-- [ ] 5. About, certificates, contact, footer
+- [x] 5. About, certificates, contact, footer
 - [ ] 6. Dark theme and Arabic
 - [ ] 7. Features from the current site
 - [ ] 8. Testing and launch
