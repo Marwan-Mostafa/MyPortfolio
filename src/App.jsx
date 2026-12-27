@@ -1,8 +1,9 @@
+import Footer from './components/layout/Footer.jsx'
 import Header from './components/layout/Header.jsx'
-import Button from './components/ui/Button.jsx'
-import { profile } from './data/profile.js'
+import About from './sections/About.jsx'
+import Certificates from './sections/Certificates.jsx'
+import Contact from './sections/Contact.jsx'
 import Hero from './sections/Hero.jsx'
-import Upcoming from './sections/Upcoming.jsx'
 import Work from './sections/Work.jsx'
 
 export default function App() {
@@ -15,18 +16,11 @@ export default function App() {
       <main id="main">
         <Hero />
         <Work />
-        <Upcoming id="about" title="About me">
-          This section is being built.
-        </Upcoming>
-        <Upcoming id="certificates" title="Certificates">
-          This section is being built.
-        </Upcoming>
-        <Upcoming id="contact" title="Contact">
-          <Button variant="text" href={`mailto:${profile.email}`} className="px-0!">
-            {profile.email}
-          </Button>
-        </Upcoming>
+        <About />
+        <Certificates />
+        <Contact />
       </main>
+      <Footer />
     </div>
   )
 }
