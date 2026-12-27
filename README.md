@@ -23,16 +23,22 @@ src/
   components/layout/    Header, MobileMenu, Footer
   components/cards/     ProjectCard, CertificateCard, FeaturedCertificate
   components/forms/     ContactForm
+  components/search/    SearchDialog
+  i18n/                 English and Arabic wording
   components/ui/        Button, Chip, Card, Slides, SectionHeading, Field, Pagination
   data/                 all portfolio content: edit text and links here
   assets/               certificate images and portrait
-  hooks/                usePagination, useMediaQuery
+  hooks/                usePagination, useMediaQuery, useTheme, useActiveSection
   styles/index.css      design tokens (@theme) and base styles
 ```
 
 ## Contact form
 
 Set `formspreeId` in `src/data/profile.js` to send messages through [Formspree](https://formspree.io). Without it, the form opens the visitor's email app.
+
+## Languages and theme
+
+Interface wording is in `src/i18n/strings.js`; content in `src/data` uses `{ en, ar }` where the two differ. Dark colours are set under `[data-theme='dark']` in `src/styles/index.css`. Search opens with Ctrl/Cmd+K.
 
 ## Publishing
 
@@ -49,6 +55,6 @@ If the address changes, update `base` and `SITE_URL` in `vite.config.js`. `SITE_
 - [x] 3. Data files
 - [x] 4. Header, hero, projects
 - [x] 5. About, certificates, contact, footer
-- [ ] 6. Dark theme and Arabic
+- [x] 6. Dark theme and Arabic
 - [ ] 7. Features from the current site
 - [ ] 8. Testing and launch

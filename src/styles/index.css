@@ -15,6 +15,12 @@
   --color-tint: #e9edf6;
   --color-control: #6b7591;
   --color-danger: #b42318;
+  --color-surface: #ffffff;
+  /* Links and highlights. Cobalt stays for filled buttons with white text. */
+  --color-accent: #2341d9;
+  /* The dark band behind contact and footer. */
+  --color-panel: #101b3d;
+  --color-on-panel: #d5dcec;
 
   --font-name: 'Bricolage Grotesque', sans-serif;
   --font-heading: 'Manrope', sans-serif;
@@ -33,7 +39,38 @@
   }
 }
 
+/* Dark theme: the same utilities, with other values. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #eef1fb;
+  --color-paper: #0b1124;
+  --color-surface: #121a33;
+  --color-mist: #2a3556;
+  --color-slate: #aab4d0;
+  --color-tint: #1d2747;
+  --color-control: #7f8ab0;
+  --color-danger: #ff9b92;
+  --color-cobalt: #3553db;
+  --color-accent: #9db0ff;
+  --color-panel: #070b18;
+}
+
+/* Arabic has its own typeface, and letter spacing would break the joined letters. */
+:root:lang(ar) {
+  --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-heading: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+}
+
+:root:lang(ar) :is(h2, h3, h4) {
+  letter-spacing: normal;
+}
+
 @layer base {
+  /* A section focused after a search jump needs no ring of its own. */
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+
   html {
     scroll-behavior: smooth;
     /* Keeps headings and focused items clear of the sticky header. */
@@ -45,7 +82,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cobalt);
+    outline: 3px solid var(--color-accent);
     outline-offset: 2px;
   }
 }
