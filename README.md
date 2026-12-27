@@ -18,13 +18,15 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 ```
 src/
   main.jsx              entry point and font imports
-  App.jsx               root component
-  styles/index.css      design tokens (@theme) and base styles
+  App.jsx               page layout
+  sections/             Hero, Work (Upcoming is a temporary stand-in)
+  components/layout/    Header, MobileMenu
+  components/cards/     ProjectCard
   components/ui/        Button, Chip, Card, SectionHeading, Field, Pagination
   data/                 all portfolio content: edit text and links here
   assets/               certificate images and portrait
   hooks/usePagination.js  splits a list into pages
-  pages/                temporary pages that show the tokens, components and content
+  styles/index.css      design tokens (@theme) and base styles
 ```
 
 ## Progress
@@ -32,7 +34,7 @@ src/
 - [x] 1. Setup, fonts, design tokens
 - [x] 2. UI components
 - [x] 3. Data files
-- [ ] 4. Header, hero, projects
+- [x] 4. Header, hero, projects
 - [ ] 5. About, certificates, contact, footer
 - [ ] 6. Dark theme and Arabic
 - [ ] 7. Features from the current site

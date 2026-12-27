@@ -40,3 +40,27 @@ export const ChevronRightIcon = () => (
     <path d="m9 6 6 6-6 6" />
   </Icon>
 )
+
+export const MenuIcon = () => (
+  <Icon>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Icon>
+)
+
+export const CloseIcon = () => (
+  <Icon>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Icon>
+)
+
+export const DownloadIcon = () => (
+  <Icon>
+    <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
+  </Icon>
+)
+
+export const FrameIcon = () => (
+  <Icon>
+    <path d="M8 3v18M16 3v18M3 8h18M3 16h18" />
+  </Icon>
+)
