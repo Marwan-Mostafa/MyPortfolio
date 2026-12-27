@@ -34,9 +34,13 @@ src/
 
 Set `formspreeId` in `src/data/profile.js` to send messages through [Formspree](https://formspree.io). Without it, the form opens the visitor's email app.
 
-## Link preview
+## Publishing
 
-Set `SITE_URL` in `vite.config.js` once the site has an address. That adds the canonical link and the preview image (`public/social-preview.jpg`).
+The site is published at https://marwan-mostafa.github.io/MyPortfolio/ by `.github/workflows/deploy.yml` on every push to `main`.
+
+In the repository, **Settings > Pages > Build and deployment > Source** must be **GitHub Actions**. With "Deploy from a branch", GitHub serves the source files and the page is blank.
+
+If the address changes, update `base` and `SITE_URL` in `vite.config.js`. `SITE_URL` sets the canonical link and the preview image (`public/social-preview.jpg`).
 
 ## Progress
 
