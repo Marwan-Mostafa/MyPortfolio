@@ -5,8 +5,9 @@ import { CloseIcon, MenuIcon } from '../ui/icons.jsx'
 export default function MobileMenu() {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
+  const menuRef = useRef(null)
 
-  // Escape closes the menu and returns focus to the button that opened it.
+  // While open, the menu closes on Escape, on a press outside it, and when the screen gets wide.
   useEffect(() => {
     if (!open) return undefined
 
@@ -15,13 +16,29 @@ export default function MobileMenu() {
       setOpen(false)
       toggleRef.current.focus()
     }
+    const onPointerDown = (event) => {
+      if (!menuRef.current.contains(event.target)) setOpen(false)
+    }
+    const wide = window.matchMedia('(min-width: 768px)')
+    const onWiden = () => wide.matches && setOpen(false)
 
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    wide.addEventListener('change', onWiden)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+      wide.removeEventListener('change', onWiden)
+    }
   }, [open])
 
+  // Tabbing out of the menu closes it. Safari reports no target for a tap on a link, so ignore that case.
+  const onBlur = (event) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+  }
+
   return (
-    <div className="md:hidden">
+    <div ref={menuRef} className="md:hidden" onBlur={onBlur}>
       <button
         ref={toggleRef}
         type="button"

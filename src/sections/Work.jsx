@@ -16,7 +16,7 @@ export default function Work() {
       <div className="mx-auto flex max-w-290 flex-col gap-8 px-5 py-18 lg:px-10">
         <SectionHeading id="work-title" title="Selected work" description="Responsive front-end projects. Choose a project by name, or use the arrows." />
 
-        <Slides page={page} pages={projects.map((project) => <ProjectCard key={project.id} project={project} />)} />
+        <Slides page={page} onChange={setPage} pages={projects.map((project) => <ProjectCard key={project.id} project={project} />)} />
 
         <Pagination page={page} pageCount={pageCount} onChange={setPage} label="project" names={projects.map((project) => project.name)} />
 

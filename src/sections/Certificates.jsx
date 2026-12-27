@@ -27,7 +27,7 @@ export default function Certificates() {
         <FeaturedCertificate certificate={featuredCertificate} />
 
         <h3 className="font-heading text-xl font-bold">Courses</h3>
-        <Slides page={page} pages={pages} />
+        <Slides page={page} onChange={setPage} pages={pages} />
 
         <Pagination page={page} pageCount={pageCount} onChange={setPage} label="course" />
       </div>

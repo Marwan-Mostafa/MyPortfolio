@@ -37,6 +37,7 @@ export default function Hero() {
         alt={`Portrait of ${profile.name}`}
         width="600"
         height="750"
+        fetchPriority="high"
         className="aspect-[4/5] h-auto w-full max-w-100 rounded-card object-cover md:w-70 md:shrink-0 lg:w-95"
       />
     </section>
