@@ -66,6 +66,26 @@
 }
 
 @layer base {
+  /* The page stays put behind the search dialog, without shifting sideways. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* dir="auto" reads an empty field as left to right, so follow the page until there is text. */
+  [dir='rtl'] [dir='auto']:placeholder-shown {
+    direction: rtl;
+  }
+
+  /* The header is always on screen. Cancel the scroll padding for it, or focusing
+     one of its controls with the keyboard scrolls the page up. */
+  header :is(a, button) {
+    scroll-margin-top: -5.5rem;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   /* A section focused after a search jump needs no ring of its own. */
   section[tabindex='-1']:focus {
     outline: none;

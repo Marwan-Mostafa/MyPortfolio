@@ -10,7 +10,8 @@ export default function useActiveSection(ids) {
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
       const line = window.innerHeight * 0.4
       const passed = ids.filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= line)
-      setActive(atBottom ? ids.at(-1) : (passed.at(-1) ?? null))
+      // Nothing is highlighted before the visitor scrolls, however tall the screen is.
+      setActive(window.scrollY === 0 ? null : atBottom ? ids.at(-1) : (passed.at(-1) ?? null))
     }
 
     update()

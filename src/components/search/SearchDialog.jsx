@@ -6,6 +6,18 @@ import { useLanguage } from '../../i18n/language.js'
 import { strings } from '../../i18n/strings.js'
 import { CloseIcon } from '../ui/icons.jsx'
 
+// Lets "اعمالي" find "أعمالي": drops hamzas and vowel marks and unifies look-alike endings.
+const plain = (text) =>
+  text.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g, '').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+
+// Other words people type to reach a section.
+const also = {
+  work: 'projects portfolio مشاريع',
+  about: 'skills experience مهارات خبرة',
+  certificates: 'courses alx coursera دورات شهادة',
+  contact: 'hire message form راسلني',
+}
+
 const openTab = (url) => window.open(url, '_blank', 'noopener,noreferrer')
 
 function goTo(id) {
@@ -37,7 +49,7 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
   // `words` holds both languages, so either one can be typed.
   const both = (read) => `${read(strings.en)} ${read(strings.ar)}`
   const items = [
-    ...sectionIds.map((id) => ({ id, label: t.nav[id], words: both((s) => s.nav[id]), run: () => goTo(id) })),
+    ...sectionIds.map((id) => ({ id, label: t.nav[id], words: `${both((s) => s.nav[id])} ${also[id]}`, run: () => goTo(id) })),
     ...projects.map((p) => ({ id: p.id, label: `${p.name}: ${t.work.demo}`, words: p.name, run: () => openTab(p.demoUrl) })),
     { id: 'cv', label: t.hero.cv, words: `cv resume ${both((s) => s.hero.cv)}`, run: () => download(profile.cvUrl) },
     { id: 'email', label: t.search.email, words: `${profile.email} ${both((s) => s.search.email)}`, run: () => writeTo(profile.email) },
@@ -47,8 +59,8 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
     { id: 'language', label: t.header.switchLanguage, words: 'arabic english العربية language', run: toggleLanguage },
   ]
 
-  const needle = query.trim().toLowerCase()
-  const found = items.filter((item) => `${item.label} ${item.words}`.toLowerCase().includes(needle))
+  const needle = plain(query.trim())
+  const found = items.filter((item) => plain(`${item.label} ${item.words}`).includes(needle))
   const current = Math.min(selected, found.length - 1)
 
   const run = (item) => {
@@ -57,6 +69,8 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
   }
 
   const onKeyDown = (event) => {
+    // Enter and the arrows belong to the input method while it is composing a word.
+    if (event.nativeEvent.isComposing) return
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       const step = event.key === 'ArrowDown' ? 1 : -1
@@ -106,7 +120,7 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
         </button>
       </div>
 
-      <ul id="search-results" role="listbox" aria-label={t.search.title} className="max-h-[55vh] overflow-y-auto p-2">
+      <ul id="search-results" role="listbox" aria-label={t.search.title} className="max-h-[55dvh] overflow-y-auto p-2">
         {found.map((item, index) => (
           <li
             key={item.id}
@@ -115,17 +129,16 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
             aria-selected={index === current}
             onClick={() => run(item)}
             onMouseMove={() => setSelected(index)}
-            className="flex min-h-11 cursor-pointer items-center rounded-control px-3 aria-selected:bg-tint aria-selected:font-semibold"
+            className="flex min-h-11 cursor-pointer items-center rounded-control px-3 aria-selected:bg-tint aria-selected:font-semibold forced-colors:aria-selected:outline-2"
           >
             {item.label}
           </li>
         ))}
       </ul>
-      {found.length === 0 && (
-        <p role="status" className="px-5 pb-4 text-slate">
-          {t.search.empty}
-        </p>
-      )}
+      {/* Always in the page, so screen readers announce the text when it appears. */}
+      <p role="status" className="px-5 text-slate not-empty:pb-4">
+        {found.length === 0 && t.search.empty}
+      </p>
     </dialog>
   )
 }

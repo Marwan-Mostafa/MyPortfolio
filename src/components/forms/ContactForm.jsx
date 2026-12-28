@@ -6,9 +6,9 @@ import Field from '../ui/Field.jsx'
 
 // Labels and error messages are in src/i18n/strings.js, keyed by these names.
 const fields = [
-  { name: 'name', autoComplete: 'name', dir: 'auto' },
+  { name: 'name', autoComplete: 'name', dir: 'auto', placeholder: ' ' },
   { name: 'email', type: 'email', autoComplete: 'email', dir: 'ltr' },
-  { name: 'message', multiline: true, dir: 'auto' },
+  { name: 'message', multiline: true, dir: 'auto', placeholder: ' ' },
 ]
 
 // Records which fields are wrong, so the message follows the language.

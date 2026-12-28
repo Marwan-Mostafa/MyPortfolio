@@ -23,7 +23,7 @@ export default function CertificateCard({ certificate }) {
 
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1 p-3.5">
         <h4 className="font-heading text-base leading-snug font-bold">
-          <bdi>{title}</bdi>
+          <bdi lang="en">{title}</bdi>
         </h4>
         <p className="text-sm text-slate">
           <bdi>{provider}</bdi>
