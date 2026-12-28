@@ -6,3 +6,11 @@ export function save(key, value) {
     // Nothing to do.
   }
 }
+
+export function read(key) {
+  try {
+    return window.localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}

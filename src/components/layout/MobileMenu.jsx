@@ -44,7 +44,7 @@ export default function MobileMenu({ active }) {
       <button
         ref={toggleRef}
         type="button"
-        className="flex size-10 cursor-pointer items-center justify-center rounded-control hover:bg-tint min-[400px]:size-11"
+        className="flex size-11 cursor-pointer items-center justify-center rounded-control hover:bg-tint"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.header.closeMenu : t.header.openMenu}

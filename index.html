@@ -8,6 +8,7 @@
     <meta property="og:title" content="Marwan Mostafa | Frontend developer" />
     <meta property="og:description" content="Responsive interfaces built from Figma designs." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
     <script>
       // Apply the saved theme and language before the first paint.
       var theme, lang
@@ -16,6 +17,7 @@
         lang = localStorage.getItem('lang')
       } catch (e) {}
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      if (document.documentElement.dataset.theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#121a33'
       if (lang === 'ar') {
         document.documentElement.lang = 'ar'
         document.documentElement.dir = 'rtl'
