@@ -29,8 +29,8 @@ src/
   data/                 all portfolio content: edit text and links here
   assets/               project and certificate images, portrait
   hooks/                useTheme, useActiveSection, usePointerTilt, useSeen
-  styles/index.css      design tokens () and base styles
-  styles/interactions.css   hover and keyboard-focus effects
+  styles/index.css         design tokens (`@theme`) and base styles
+  styles/interactions.css  hover, touch and keyboard-focus effects
   styles/portrait.css      the portrait effect and welcome message in the hero
   styles/certificates.css  how the certificates arrive and react
 ```
