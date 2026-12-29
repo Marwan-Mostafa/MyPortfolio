@@ -1,6 +1,7 @@
 import brainwave from '../assets/projects/brainwave.webp'
 import estatein from '../assets/projects/estatein.webp'
 import furniro from '../assets/projects/furniro.webp'
+import positivus from '../assets/projects/positivus.webp'
 import professionalPage from '../assets/projects/professional-page.webp'
 
 // The first project is the featured one. `image` and `figmaUrl` are optional.
@@ -22,21 +23,37 @@ export const projects = [
     id: 'furniro',
     name: 'Furniro',
     description: {
-      en: 'A furniture store built from a Figma design, with reusable components and a modular JavaScript structure.',
-      ar: 'متجر أثاث مبني من تصميم Figma، بمكوّنات قابلة لإعادة الاستخدام وبنية JavaScript مقسّمة إلى وحدات.',
+      en: 'A complete furniture store front end in English and Arabic, with a dark theme, quick search, shareable filters, wishlist, comparison, cart and checkout. A demo with no server or payments, built from a Figma design.',
+      ar: 'واجهة متجر أثاث كاملة بالعربية والإنجليزية، بوضع داكن وبحث سريع وتصفية يمكن مشاركة نتائجها برابط، مع مفضلة ومقارنة وسلة وإتمام للطلب. متجر تجريبي بلا خادم أو مدفوعات، مبني من تصميم Figma.',
     },
     stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     image: furniro,
-    demoUrl: 'https://marwan-mostafa.github.io/pages/home/home.html',
+    demoUrl: 'https://marwan-mostafa.github.io/',
     codeUrl: 'https://github.com/Marwan-Mostafa/marwan-mostafa.github.io',
     figmaUrl:
       'https://www.figma.com/design/teKWBHEEZ5dyHaCTEnXBuG/eCommerce-Website-%7C-Web-Page-Design-%7C-UI-KIT-%7C-Interior-Landing-Page--Community-?node-id=0-1&t=kwlKS2M3TABi8yIM-0',
   },
   {
+    id: 'positivus',
+    name: 'Positivus',
+    description: {
+      en: 'A landing page for a digital marketing agency, built from a Figma design, with a process accordion, a testimonials slider and a validated contact form. The forms are a demo.',
+      ar: 'صفحة هبوط لوكالة تسويق رقمي مبنية من تصميم Figma، بقائمة خطوات قابلة للطي وشريط لآراء العملاء ونموذج تواصل يتحقق من المدخلات. النماذج تجريبية.',
+    },
+    stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+    image: positivus,
+    demoUrl: 'https://marwan-mostafa.github.io/positivus-Landing-page/',
+    codeUrl: 'https://github.com/Marwan-Mostafa/positivus-Landing-page',
+    figmaUrl: 'https://www.figma.com/design/gslgzouMn1IqN6poVrxrET/Positivus-Landing-Page-Design--Community-',
+  },
+  {
     id: 'brainwave',
     name: 'Brainwave',
-    description: { en: 'A responsive landing page for a business consultancy product.', ar: 'صفحة هبوط متجاوبة لمنتج استشارات أعمال.' },
-    stack: ['HTML', 'Tailwind CSS'],
+    description: {
+      en: 'A landing page for a design, web and content agency, with a validated project form that opens with the chosen service selected. The form is a demo.',
+      ar: 'صفحة هبوط لوكالة تصميم ومواقع ومحتوى، بنموذج مشروع يتحقق من المدخلات ويُفتح والخدمة المختارة محددة مسبقًا. النموذج تجريبي.',
+    },
+    stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     image: brainwave,
     demoUrl: 'https://marwan-mostafa.github.io/Brainwave-website/',
     codeUrl: 'https://github.com/Marwan-Mostafa/Brainwave-website',
