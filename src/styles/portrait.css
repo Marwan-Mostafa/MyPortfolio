@@ -1,5 +1,5 @@
 /*
-  The hero portrait. HeroPortrait.jsx sets --x and --y (-1 to 1, from the middle) and --at (the
+  The hero portrait. usePointerTilt.js sets --x and --y (-1 to 1, from the middle) and --at (the
   pointer's place). --engaged comes from `.engage` in interactions.css.
 */
 @layer components {
@@ -16,7 +16,7 @@
 
   /* The layer leans away from the pointer, and the photo towards it, which gives the depth. */
   .portrait-layer {
-    transform: translateX(calc(var(--x) * -14px)) rotateX(calc(var(--y) * -5deg)) rotateY(calc(var(--x) * 9deg));
+    transform: translateX(calc(var(--x) * -18px)) rotateX(calc(var(--y) * -6deg)) rotateY(calc(var(--x) * 13deg));
     transform-origin: bottom;
     transition: transform 0.45s var(--ease-glide);
 
@@ -56,9 +56,63 @@
 
   /* It grows from its bottom edge, so the photo always stands on the end of the section. */
   .portrait-photo {
-    transform: translateX(calc(var(--x) * 12px)) scale(calc(1 + var(--engaged, 0) * 0.045));
+    transform: translateX(calc(var(--x) * 16px)) scale(calc(1 + var(--engaged, 0) * 0.055));
     transform-origin: bottom;
     transition: transform 0.45s var(--ease-glide);
+  }
+
+  /* The welcome opens from the cursor's tip, then its words arrive one after another. */
+  .welcome {
+    transform: translate(calc(var(--x) * 22px), calc(var(--y) * 12px));
+    transition: transform 0.5s var(--ease-glide);
+  }
+
+  .welcome-cursor {
+    opacity: var(--engaged, 0);
+    translate: calc((1 - var(--engaged, 0)) * 9rem) calc((1 - var(--engaged, 0)) * 7rem);
+    transition:
+      translate 0.6s var(--ease-glide),
+      opacity 0.2s;
+  }
+
+  .welcome-bubble {
+    opacity: var(--engaged, 0);
+    scale: var(--engaged, 0);
+    transform-origin: var(--start) top;
+    transition:
+      scale 0.55s var(--spring) calc(var(--engaged, 0) * 0.35s),
+      opacity 0.15s calc(var(--engaged, 0) * 0.35s);
+  }
+
+  .welcome-word {
+    opacity: var(--engaged, 0);
+    translate: 0 calc((1 - var(--engaged, 0)) * 0.7em);
+    transition:
+      translate 0.4s var(--ease-glide) calc(var(--engaged, 0) * (0.6s + var(--i) * 0.06s)),
+      opacity 0.3s calc(var(--engaged, 0) * (0.6s + var(--i) * 0.06s));
+  }
+}
+
+/* On arrival the layer is drawn upwards, then the portrait rises in front of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-layer {
+    animation: layer-in 0.7s var(--ease-glide) backwards;
+  }
+
+  .portrait-photo {
+    animation: photo-in 0.9s var(--ease-glide) 0.1s backwards;
+  }
+}
+
+@keyframes layer-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    translate: 0 28%;
   }
 }
 
@@ -66,12 +120,20 @@
 @media (prefers-reduced-motion: reduce) {
   .portrait-layer,
   .portrait-photo,
-  .portrait-handle {
+  .portrait-handle,
+  .welcome,
+  .welcome-cursor,
+  .welcome-bubble,
+  .welcome-word {
     transform: none;
+    translate: none;
     rotate: none;
     scale: none;
   }
 
+  .welcome-cursor,
+  .welcome-bubble,
+  .welcome-word,
   .portrait-layer::before,
   .portrait-layer::after {
     transition: none;

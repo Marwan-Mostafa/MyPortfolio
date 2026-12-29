@@ -20,7 +20,7 @@ src/
   main.jsx              entry point and font imports
   App.jsx               page layout
   sections/             Hero, Work, About, Certificates, Contact
-  components/layout/    Header, MobileMenu, ThemeSwitch, Footer, ProfileLinks, HeroPortrait
+  components/layout/    Header, MobileMenu, ThemeSwitch, Footer, ProfileLinks, HeroPortrait, Welcome
   components/cards/     ProjectCard, ProjectTile, FeaturedCertificate, CourseItem
   components/forms/     ContactForm
   components/search/    SearchDialog
@@ -28,10 +28,11 @@ src/
   i18n/                 English and Arabic wording
   data/                 all portfolio content: edit text and links here
   assets/               project and certificate images, portrait
-  hooks/                useTheme, useActiveSection
+  hooks/                useTheme, useActiveSection, usePointerTilt, useSeen
   styles/index.css      design tokens () and base styles
   styles/interactions.css   hover and keyboard-focus effects
-  styles/portrait.css   the portrait effect in the hero
+  styles/portrait.css      the portrait effect and welcome message in the hero
+  styles/certificates.css  how the certificates arrive and react
 ```
 
 ## Projects

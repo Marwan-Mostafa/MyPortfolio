@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './interactions.css';
 @import './portrait.css';
+@import './certificates.css';
 
 /*
   Design tokens. Each variable creates Tailwind utilities:
@@ -40,6 +41,8 @@
   --radius-card: 14px;
 
   --ease-glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* A small overshoot, like something landing. */
+  --spring: linear(0, 0.36 12%, 0.86 27%, 1.08 40%, 1.1 47%, 1.02 65%, 0.99 78%, 1);
 }
 
 /* Dark theme: the same utilities, with other values. */

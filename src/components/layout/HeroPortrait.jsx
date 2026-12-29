@@ -1,52 +1,47 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { profile } from '../../data/profile.js'
+import { usePointerTilt } from '../../hooks/usePointerTilt.js'
 import { useLanguage } from '../../i18n/language.js'
+import Welcome from './Welcome.jsx'
 
 const handle = 'portrait-handle absolute -top-1.5 size-3.5 border-2 border-brand bg-white'
-const tapDuration = 1100
+const readingTime = 4500
 
 // The portrait has no background: it stands on the section's bottom edge, in front of a selected layer.
-// The layer and the portrait lean with the pointer. The position goes straight to CSS variables,
-// so moving the mouse never re-renders the page. The effect itself is in styles/portrait.css.
+// Hover, or a tap, opens a design canvas behind it and a welcome message. See styles/portrait.css.
 export default function HeroPortrait() {
   const { t } = useLanguage()
-  const ref = useRef(null)
+  const { ref, follow, rest, handlers } = usePointerTilt()
   const timer = useRef(0)
 
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const follow = (event) => {
-    const box = ref.current.getBoundingClientRect()
-    const x = (event.clientX - box.left) / box.width
-    const y = (event.clientY - box.top) / box.height
-    const { style } = ref.current
-    style.setProperty('--x', (x * 2 - 1).toFixed(3))
-    style.setProperty('--y', (y * 2 - 1).toFixed(3))
-    style.setProperty('--at', `${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%`)
-  }
-
-  const rest = () => {
-    ref.current.style.setProperty('--x', 0)
-    ref.current.style.setProperty('--y', 0)
-  }
-
-  // A finger has no hover, so a tap plays the effect once.
-  const tap = (event) => {
-    if (event.pointerType === 'mouse') return
-    follow(event)
+  const play = useCallback(() => {
     ref.current.dataset.live = ''
     clearTimeout(timer.current)
     timer.current = setTimeout(() => {
       delete ref.current.dataset.live
       rest()
-    }, tapDuration)
+    }, readingTime)
+  }, [ref, rest])
+
+  // Welcomes the visitor once, after the portrait has arrived.
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer.current = setTimeout(play, 1000)
+    }
+    return () => clearTimeout(timer.current)
+  }, [play])
+
+  // A finger has no hover, so a tap plays the effect.
+  const tap = (event) => {
+    if (event.pointerType === 'mouse') return
+    follow(event)
+    play()
   }
 
   return (
     <div
       ref={ref}
-      onPointerMove={(event) => event.pointerType === 'mouse' && follow(event)}
-      onPointerLeave={(event) => event.pointerType === 'mouse' && rest()}
+      {...handlers}
       onPointerDown={tap}
       className="portrait engage relative mx-auto flex w-full max-w-120 items-end justify-center lg:mx-0 lg:max-w-140 lg:flex-[0_1_35rem]"
     >
@@ -64,6 +59,7 @@ export default function HeroPortrait() {
         draggable="false"
         className="portrait-photo relative h-auto w-[92%] lg:w-[94%]"
       />
+      <Welcome />
     </div>
   )
 }

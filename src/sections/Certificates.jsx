@@ -18,8 +18,8 @@ export default function Certificates() {
           <div className="min-w-0">
             <h3 className="mb-4.5 font-heading text-2xl leading-tight font-bold tracking-[-0.02em] lg:text-[26px]">{t.certificates.courses}</h3>
             <ul>
-              {courses.map((course) => (
-                <CourseItem key={course.id} course={course} />
+              {courses.map((course, index) => (
+                <CourseItem key={course.id} course={course} index={index} />
               ))}
             </ul>
           </div>
