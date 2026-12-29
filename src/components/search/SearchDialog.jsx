@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { sectionIds } from '../../data/navigation.js'
-import { profile } from '../../data/profile.js'
+import { profile, profileLinks } from '../../data/profile.js'
 import { projects } from '../../data/projects.js'
 import { useLanguage } from '../../i18n/language.js'
 import { strings } from '../../i18n/strings.js'
@@ -49,14 +49,13 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
   // `words` holds both languages, so either one can be typed.
   const both = (read) => `${read(strings.en)} ${read(strings.ar)}`
   const items = [
-    ...sectionIds.map((id) => ({ id, label: t.nav[id], words: `${both((s) => s.nav[id])} ${also[id]}`, run: () => goTo(id) })),
-    ...projects.map((p) => ({ id: p.id, label: `${p.name}: ${t.work.demo}`, words: p.name, run: () => openTab(p.demoUrl) })),
-    { id: 'cv', label: t.hero.cv, words: `cv resume ${both((s) => s.hero.cv)}`, run: () => download(profile.cvUrl) },
-    { id: 'email', label: t.search.email, words: `${profile.email} ${both((s) => s.search.email)}`, run: () => writeTo(profile.email) },
-    { id: 'github', label: 'GitHub', words: 'github', run: () => openTab(profile.github) },
-    { id: 'linkedin', label: 'LinkedIn', words: 'linkedin', run: () => openTab(profile.linkedin) },
-    { id: 'theme', label: theme === 'dark' ? t.header.toLight : t.header.toDark, words: both((s) => `${s.header.toDark} ${s.header.toLight}`), run: toggleTheme },
-    { id: 'language', label: t.header.switchLanguage, words: 'arabic english العربية language', run: toggleLanguage },
+    ...sectionIds.map((id) => ({ id, kind: 'section', label: t.nav[id], words: `${both((s) => s.nav[id])} ${also[id]}`, run: () => goTo(id) })),
+    ...projects.map((p) => ({ id: p.id, kind: 'project', label: p.name, words: both((s) => s.work.demo), run: () => openTab(p.demoUrl) })),
+    { id: 'cv', kind: 'link', label: t.hero.cv, words: `cv resume ${both((s) => s.hero.cv)}`, run: () => download(profile.cvUrl) },
+    { id: 'email', kind: 'link', label: t.search.email, words: `${profile.email} ${both((s) => s.search.email)}`, run: () => writeTo(profile.email) },
+    ...profileLinks.map(({ id, name, url }) => ({ id, kind: 'link', label: name, words: '', run: () => openTab(url) })),
+    { id: 'theme', kind: 'setting', label: theme === 'dark' ? t.header.toLight : t.header.toDark, words: both((s) => `${s.header.toDark} ${s.header.toLight}`), run: toggleTheme },
+    { id: 'language', kind: 'setting', label: t.header.switchLanguage, words: 'arabic english العربية language', run: toggleLanguage },
   ]
 
   const needle = plain(query.trim())
@@ -95,9 +94,9 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
       onClose={reset}
       // A press on the dimmed area lands on the dialog element itself.
       onClick={(event) => event.target === dialogRef.current && dialogRef.current.close()}
-      className="mx-auto mt-[12vh] w-[min(560px,calc(100vw-24px))] rounded-card border border-mist bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/60"
+      className="mx-auto mt-[12vh] w-[min(560px,calc(100vw-24px))] rounded-card border border-mist bg-paper p-0 text-ink shadow-2xl backdrop:bg-black/60"
     >
-      <div className="flex items-center gap-2 border-b border-mist p-2">
+      <div className="flex items-center gap-2 p-3 pb-1">
         {/* showModal() focuses the first control, which is this one. */}
         <input
           type="text"
@@ -113,9 +112,9 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
             setSelected(0)
           }}
           onKeyDown={onKeyDown}
-          className="min-h-11 min-w-0 flex-1 rounded-control bg-transparent px-3 text-base"
+          className="min-h-13 min-w-0 flex-1 rounded-control border-2 border-accent bg-transparent px-3.5 text-lg"
         />
-        <button type="button" aria-label={t.search.close} onClick={() => dialogRef.current.close()} className="flex size-11 cursor-pointer items-center justify-center rounded-control hover:bg-tint">
+        <button type="button" aria-label={t.search.close} onClick={() => dialogRef.current.close()} className="engage flex size-11 cursor-pointer items-center justify-center rounded-lg transition-colors engaged:bg-tint">
           <CloseIcon />
         </button>
       </div>
@@ -129,9 +128,10 @@ export default function SearchDialog({ ref: dialogRef, theme, toggleTheme }) {
             aria-selected={index === current}
             onClick={() => run(item)}
             onMouseMove={() => setSelected(index)}
-            className="flex min-h-11 cursor-pointer items-center rounded-control px-3 aria-selected:bg-tint aria-selected:font-semibold forced-colors:aria-selected:outline-2"
+            className="group flex min-h-12 cursor-pointer items-center justify-between gap-4 rounded-control px-4 text-[17px] font-semibold aria-selected:bg-brand aria-selected:text-white forced-colors:aria-selected:outline-2"
           >
-            {item.label}
+            <span>{item.label}</span>
+            <span className="text-[15px] font-normal text-slate group-aria-selected:text-white">{t.search.kinds[item.kind]}</span>
           </li>
         ))}
       </ul>

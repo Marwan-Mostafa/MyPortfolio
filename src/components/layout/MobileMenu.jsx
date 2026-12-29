@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { sectionIds } from '../../data/navigation.js'
+import { navIds } from '../../data/navigation.js'
 import { useLanguage } from '../../i18n/language.js'
-import { CloseIcon, MenuIcon } from '../ui/icons.jsx'
+import Button from '../ui/Button.jsx'
+import { CloseIcon, MailIcon, MenuIcon, MoonIcon, SunIcon } from '../ui/icons.jsx'
 
-export default function MobileMenu({ active }) {
+export default function MobileMenu({ active, theme, toggleTheme }) {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
@@ -44,7 +45,7 @@ export default function MobileMenu({ active }) {
       <button
         ref={toggleRef}
         type="button"
-        className="flex size-11 cursor-pointer items-center justify-center rounded-control hover:bg-tint"
+        className="engage -me-2 flex size-11 cursor-pointer items-center justify-center rounded-lg transition-colors engaged:bg-tint"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.header.closeMenu : t.header.openMenu}
@@ -54,19 +55,30 @@ export default function MobileMenu({ active }) {
       </button>
 
       {/* `hidden` removes closed links from view and from the keyboard order. */}
-      <nav id="mobile-menu" aria-label={t.header.mobile} hidden={!open} className="absolute inset-x-0 top-full z-10 border-b border-mist bg-surface px-5 py-2 shadow-lg">
-        {sectionIds.map((id) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={active === id ? 'location' : undefined}
-            className="flex min-h-11 items-center font-semibold aria-[current]:text-accent"
-            onClick={() => setOpen(false)}
-          >
-            {t.nav[id]}
-          </a>
-        ))}
-      </nav>
+      <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-mist bg-surface px-5 pt-3 pb-7 shadow-lg">
+        <nav aria-label={t.header.mobile} className="flex flex-col">
+          {navIds.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'location' : undefined}
+              className="display py-3 font-heading text-[34px] leading-tight font-bold tracking-[-0.03em] aria-[current]:text-accent"
+              onClick={() => setOpen(false)}
+            >
+              {t.nav[id]}
+            </a>
+          ))}
+        </nav>
+
+        <button type="button" onClick={toggleTheme} className="engage mt-2 flex min-h-12 cursor-pointer items-center gap-2.5 text-[17px] font-semibold">
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          {theme === 'dark' ? t.header.toLight : t.header.toDark}
+        </button>
+
+        <Button href="#contact" className="mt-3 w-full" onClick={() => setOpen(false)}>
+          <MailIcon /> {t.nav.contact}
+        </Button>
+      </div>
     </div>
   )
 }
