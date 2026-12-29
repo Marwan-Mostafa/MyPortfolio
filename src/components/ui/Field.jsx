@@ -7,7 +7,7 @@ export default function Field({ label, error, multiline = false, ...props }) {
   const Control = multiline ? 'textarea' : 'input'
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-semibold">
         {label}
       </label>
@@ -16,7 +16,7 @@ export default function Field({ label, error, multiline = false, ...props }) {
         rows={multiline ? 4 : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="w-full rounded-control border border-control bg-surface px-3.5 py-3 text-base text-ink aria-invalid:border-danger"
+        className="w-full rounded-control border-2 border-control bg-paper px-3.5 py-3 text-[17px] text-ink aria-invalid:border-danger"
         {...props}
       />
       {error && (
