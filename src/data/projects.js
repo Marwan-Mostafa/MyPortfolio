@@ -1,10 +1,23 @@
 import brainwave from '../assets/projects/brainwave.webp'
+import calculator from '../assets/projects/calculator.webp'
+import clipboard from '../assets/projects/clipboard.webp'
+import digitalbank from '../assets/projects/digitalbank.webp'
 import estatein from '../assets/projects/estatein.webp'
+import uifry from '../assets/projects/finance.webp'
 import furniro from '../assets/projects/furniro.webp'
+import minimalShopping from '../assets/projects/minimal-shopping.webp'
 import positivus from '../assets/projects/positivus.webp'
+import pricing from '../assets/projects/pricing.webp'
 import professionalPage from '../assets/projects/professional-page.webp'
+import recipe from '../assets/projects/recipe.webp'
+import testimonials from '../assets/projects/testimonials.webp'
+import todo from '../assets/projects/todo.webp'
 
-// The first project is the featured one. `image` and `figmaUrl` are optional.
+// How many projects, from the top of the list, are shown in full. The others appear after "Show more".
+export const FEATURED_COUNT = 3
+
+// To feature a project, move it to the top; it then needs a `description` and a `stack`.
+// `figmaUrl` is optional.
 export const projects = [
   {
     id: 'estatein',
@@ -34,6 +47,19 @@ export const projects = [
       'https://www.figma.com/design/teKWBHEEZ5dyHaCTEnXBuG/eCommerce-Website-%7C-Web-Page-Design-%7C-UI-KIT-%7C-Interior-Landing-Page--Community-?node-id=0-1&t=kwlKS2M3TABi8yIM-0',
   },
   {
+    id: 'minimal-shopping',
+    name: 'Minimal Shopping',
+    description: {
+      en: 'A storefront with search, filters, favourites, a cart and a demo checkout. Plain JavaScript, no framework.',
+      ar: 'متجر فيه بحث وتصفية ومفضلة وسلة وإتمام طلب تجريبي، بلغة JavaScript دون أي إطار عمل.',
+    },
+    stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+    image: minimalShopping,
+    demoUrl: 'https://marwan-mostafa.github.io/minimal_shopping/',
+    codeUrl: 'https://github.com/Marwan-Mostafa/minimal_shopping',
+    figmaUrl: null,
+  },
+  {
     id: 'positivus',
     name: 'Positivus',
     description: {
@@ -45,6 +71,19 @@ export const projects = [
     demoUrl: 'https://marwan-mostafa.github.io/positivus-Landing-page/',
     codeUrl: 'https://github.com/Marwan-Mostafa/positivus-Landing-page',
     figmaUrl: 'https://www.figma.com/design/gslgzouMn1IqN6poVrxrET/Positivus-Landing-Page-Design--Community-',
+  },
+  {
+    id: 'uifry',
+    name: 'Uifry',
+    description: {
+      en: 'A landing page for a finance app, with phones drawn in CSS so they stay sharp at any size.',
+      ar: 'صفحة هبوط لتطبيق مالي، بهواتف مرسومة بلغة CSS تبقى حادة بأي مقاس.',
+    },
+    stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+    image: uifry,
+    demoUrl: 'https://marwan-mostafa.github.io/App-landing-page-finance/',
+    codeUrl: 'https://github.com/Marwan-Mostafa/App-landing-page-finance',
+    figmaUrl: null,
   },
   {
     id: 'brainwave',
@@ -69,4 +108,23 @@ export const projects = [
     codeUrl: 'https://github.com/Marwan-Mostafa/professional-landing-page',
     figmaUrl: null,
   },
+  {
+    id: 'digitalbank',
+    name: 'Digitalbank',
+    description: {
+      en: 'A digital bank landing page, from a Frontend Mentor challenge.',
+      ar: 'صفحة هبوط لبنك رقمي، من تحديات Frontend Mentor.',
+    },
+    stack: ['HTML5', 'Tailwind CSS'],
+    image: digitalbank,
+    demoUrl: 'https://marwan-mostafa.github.io/digitalbank-landing-page-master/',
+    codeUrl: 'https://github.com/Marwan-Mostafa/digitalbank-landing-page-master',
+    figmaUrl: null,
+  },
+  { id: 'todo', name: 'To-do list', image: todo, demoUrl: 'https://marwan-mostafa.github.io/todo-list-app-vanilla-js/', codeUrl: 'https://github.com/Marwan-Mostafa/todo-list-app-vanilla-js' },
+  { id: 'calculator', name: 'Calculator', image: calculator, demoUrl: 'https://marwan-mostafa.github.io/iOS_calculator/', codeUrl: 'https://github.com/Marwan-Mostafa/iOS_calculator' },
+  { id: 'pricing', name: 'Pricing cards', image: pricing, demoUrl: 'https://marwan-mostafa.github.io/responsive-pricing-grid/', codeUrl: 'https://github.com/Marwan-Mostafa/responsive-pricing-grid' },
+  { id: 'testimonials', name: 'Testimonials grid', image: testimonials, demoUrl: 'https://marwan-mostafa.github.io/testimonials-grid-section-main/', codeUrl: 'https://github.com/Marwan-Mostafa/testimonials-grid-section-main' },
+  { id: 'clipboard', name: 'Clipboard page', image: clipboard, demoUrl: 'https://marwan-mostafa.github.io/landing-page/', codeUrl: 'https://github.com/Marwan-Mostafa/landing-page' },
+  { id: 'recipe', name: 'Recipe page', image: recipe, demoUrl: 'https://marwan-mostafa.github.io/Recipe-page/', codeUrl: 'https://github.com/Marwan-Mostafa/Recipe-page' },
 ]

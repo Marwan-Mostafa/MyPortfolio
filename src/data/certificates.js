@@ -10,7 +10,7 @@ import metaPython from '../assets/certificates/meta-python.webp'
 export const featuredCertificate = {
   id: 'alx',
   title: { en: 'ALX Software Engineering Programme', ar: 'برنامج هندسة البرمجيات من ALX' },
-  description: { en: 'A 12-month programme with a back-end specialisation.', ar: 'برنامج مدته 12 شهرًا بتخصص في الواجهة الخلفية.' },
+  description: { en: 'A 12-month programme with a back-end specialisation. I kept my focus on front-end development throughout.', ar: 'برنامج مدته 12 شهرًا بتخصص في الواجهة الخلفية، وكان تركيزي طواله على تطوير الواجهات الأمامية.' },
   provider: 'ALX Africa',
   date: { en: 'November 2024', ar: 'نوفمبر 2024' },
   image: alx,

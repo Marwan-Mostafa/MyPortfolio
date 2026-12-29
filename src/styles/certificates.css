@@ -1,0 +1,168 @@
+/*
+  Certificates. --engaged comes from `.engage` in interactions.css, --x, --y and --at from
+  usePointerTilt.js, and data-seen from useSeen.js when the picture scrolls into view.
+*/
+@layer components {
+  .certificate {
+    --x: 0;
+    --y: 0;
+    --at: 50% 50%;
+    perspective: 1100px;
+  }
+
+  .certificate-sheet {
+    transform: rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 12deg)) scale(calc(1 + var(--engaged, 0) * 0.04));
+    box-shadow: calc(var(--x) * -18px) calc(10px + var(--engaged, 0) * 16px) calc(18px + var(--engaged, 0) * 26px) rgb(15 23 32 / calc(0.14 + var(--engaged, 0) * 0.16));
+    transition:
+      transform 0.4s var(--ease-glide),
+      box-shadow 0.4s var(--ease-glide);
+
+    /* Light on the paper, under the pointer. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--at), rgb(255 255 255 / 0.55), transparent 45%);
+      mix-blend-mode: soft-light;
+      opacity: var(--engaged, 0);
+      transition: opacity 0.3s;
+    }
+  }
+
+  .certificate-seal {
+    transform: translate(calc(var(--x) * 12px), calc(var(--y) * 8px)) rotate(calc(var(--engaged, 0) * -10deg)) scale(calc(1 + var(--engaged, 0) * 0.12));
+    transition: transform 0.45s var(--spring);
+  }
+
+  .certificate-ring {
+    transform-origin: center;
+    rotate: calc(var(--engaged, 0) * 180deg);
+    transition: rotate 0.9s var(--ease-glide);
+  }
+
+  .certificate-check {
+    stroke-dasharray: 1;
+  }
+
+  /* In the list, the small picture is picked up from its row. */
+  .course {
+    perspective: 700px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 2px;
+      background: var(--color-accent);
+      transform: scaleX(var(--engaged, 0));
+      transform-origin: var(--origin);
+      transition: transform 0.5s var(--ease-glide);
+    }
+  }
+
+  .course-picture {
+    z-index: 1;
+    transform: rotate(calc(var(--engaged, 0) * -4deg)) scale(calc(1 + var(--engaged, 0) * 0.28));
+    box-shadow: 0 calc(var(--engaged, 0) * 12px) calc(var(--engaged, 0) * 24px) rgb(15 23 32 / calc(var(--engaged, 0) * 0.32));
+    transition:
+      transform 0.5s var(--spring),
+      box-shadow 0.35s;
+  }
+}
+
+/* Entrances. The text never waits for them. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .certificate:not([data-seen]) :is(.certificate-sheet, .certificate-seal),
+  .course:not([data-seen]) .course-picture {
+    opacity: 0;
+  }
+
+  .certificate[data-seen] {
+    .certificate-sheet {
+      transform-origin: bottom;
+      animation: sheet-in 0.9s var(--ease-glide) backwards;
+    }
+
+    .certificate-seal {
+      animation: seal-in 0.45s cubic-bezier(0.5, 0, 0.9, 0.6) 0.75s backwards;
+    }
+
+    .certificate-check {
+      animation: check-in 0.35s ease-out 1.2s backwards;
+    }
+
+    /* The stamp lands: one ring spreads out from it. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: 1rem;
+      bottom: -1.5rem;
+      width: 4rem;
+      aspect-ratio: 1;
+      border: 3px solid var(--color-frame);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      animation: seal-ring 0.7s ease-out 1.18s;
+    }
+  }
+
+  .course[data-seen] .course-picture {
+    animation: picture-in 0.65s var(--spring) calc(var(--i) * 80ms) backwards;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    rotate: x 75deg;
+    translate: 0 12%;
+  }
+}
+
+@keyframes seal-in {
+  from {
+    opacity: 0;
+    scale: 2.6;
+    rotate: 50deg;
+  }
+}
+
+@keyframes check-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes seal-ring {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+@keyframes picture-in {
+  from {
+    opacity: 0;
+    rotate: y -90deg;
+  }
+}
+
+/* Light and shadow still change, but nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .certificate-sheet,
+  .certificate-seal,
+  .certificate-ring,
+  .course-picture {
+    transform: none;
+    rotate: none;
+    transition: none;
+  }
+
+  .course::before {
+    transition: none;
+  }
+}

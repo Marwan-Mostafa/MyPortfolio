@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+@import './interactions.css';
+@import './portrait.css';
+@import './certificates.css';
 
 /*
   Design tokens. Each variable creates Tailwind utilities:
@@ -7,68 +10,104 @@
   --radius-card   -> rounded-card
 */
 @theme {
-  --color-ink: #101b3d;
-  --color-cobalt: #2341d9;
-  --color-paper: #f4f6fa;
-  --color-mist: #d5dcec;
-  --color-slate: #48536e;
-  --color-tint: #e9edf6;
+  /* Page and the quiet bands (hero, about). */
+  --color-paper: #ffffff;
+  --color-surface: #f4f5f7;
+  /* Behind certificates and under pressed or hovered controls. */
+  --color-tint: #e8ebef;
+  --color-ink: #1d2633;
+  --color-slate: #566070;
+  --color-mist: #dde1e7;
   --color-control: #6b7591;
   --color-danger: #b42318;
-  --color-surface: #ffffff;
-  /* Links and highlights. Cobalt stays for filled buttons with white text. */
-  --color-accent: #2341d9;
-  /* The dark band behind contact and footer. */
-  --color-panel: #101b3d;
-  --color-on-panel: #d5dcec;
+  /* Filled buttons, always with white text. */
+  --color-brand: #2f4b6e;
+  --color-brand-strong: #1d2f47;
+  /* Links and highlights. */
+  --color-accent: #2f4b6e;
+  /* The selection outline around pictures, and the resting underline. */
+  --color-frame: #7f97b3;
+  --color-backdrop: #d9e1ea;
+  /* The keyboard focus ring: at least 3:1 on every background, in both themes. */
+  --color-ring: #6787ad;
+  /* The dark bands: contact, then footer. */
+  --color-panel: #253347;
+  --color-footer: #1d2838;
 
-  --font-name: 'Bricolage Grotesque', sans-serif;
-  --font-heading: 'Manrope', sans-serif;
+  --font-heading: 'Alexandria', system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 
-  --radius-control: 8px;
-  --radius-card: 16px;
+  --radius-control: 6px;
+  --radius-card: 14px;
 
-  --animate-slide-in: slide-in 0.3s ease-out;
-
-  @keyframes slide-in {
-    from {
-      opacity: 0;
-      transform: translateX(16px);
-    }
-  }
+  --ease-glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* A small overshoot, like something landing. */
+  --spring: linear(0, 0.36 12%, 0.86 27%, 1.08 40%, 1.1 47%, 1.02 65%, 0.99 78%, 1);
 }
 
 /* Dark theme: the same utilities, with other values. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-ink: #eef1fb;
-  --color-paper: #0b1124;
-  --color-surface: #121a33;
-  --color-mist: #2a3556;
-  --color-slate: #aab4d0;
-  --color-tint: #1d2747;
-  --color-control: #7f8ab0;
+  --color-paper: #141920;
+  --color-surface: #1b222c;
+  --color-tint: #27303c;
+  --color-ink: #eceff3;
+  --color-slate: #a9b3c0;
+  --color-mist: #323c49;
+  --color-control: #7f8b9b;
   --color-danger: #ff9b92;
-  --color-cobalt: #3553db;
-  --color-accent: #9db0ff;
-  --color-panel: #070b18;
+  --color-brand: #40628a;
+  --color-brand-strong: #2c4667;
+  --color-accent: #a8c1de;
+  --color-backdrop: #2d3a4b;
+  --color-panel: #222d3b;
+  --color-footer: #10151b;
 }
 
-/* Arabic has its own typeface, and letter spacing would break the joined letters. */
+/* The contact form is a white card in both themes. */
+.light-card {
+  color-scheme: light;
+  --color-paper: #ffffff;
+  --color-ink: #1d2633;
+  --color-slate: #566070;
+  --color-control: #6b7591;
+  --color-danger: #b42318;
+  --color-accent: #2f4b6e;
+}
+
+/* Arabic body text has its own typeface, and letter spacing would break the joined letters. */
 :root:lang(ar) {
   --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-heading: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
 }
 
-:root:lang(ar) :is(h2, h3, h4) {
+:root:lang(ar) :is(h2, h3, h4, .display):not(:lang(en)) {
   letter-spacing: normal;
 }
 
+/* The page column, with the same side margins in every section. */
+@utility container-page {
+  margin-inline: auto;
+  max-width: 77.5rem;
+  padding-inline: 1.25rem;
+}
+
 @layer base {
-  /* The page stays put behind the search dialog, without shifting sideways. */
   html {
+    /* The page stays put behind the search dialog and the phone menu, without shifting sideways. */
     scrollbar-gutter: stable;
+    /* Links and buttons have their own pressed look, so drop the grey flash. */
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    /* The height of the sticky header, so sections start right below it. */
+    scroll-padding-top: 4.25rem;
+
+    @variant lg {
+      scroll-padding-top: 5.25rem;
+    }
+  }
+
+  html:has(dialog[open], #mobile-menu:not([hidden])) {
+    overflow: hidden;
   }
 
   /* dir="auto" reads an empty field as left to right, so follow the page until there is text. */
@@ -79,11 +118,7 @@
   /* The header is always on screen. Cancel the scroll padding for it, or focusing
      one of its controls with the keyboard scrolls the page up. */
   header :is(a, button) {
-    scroll-margin-top: -5.5rem;
-  }
-
-  html:has(dialog[open]) {
-    overflow: hidden;
+    scroll-margin-top: -6rem;
   }
 
   /* A section focused after a search jump needs no ring of its own. */
@@ -91,19 +126,13 @@
     outline: none;
   }
 
-  html {
-    scroll-behavior: smooth;
-    /* Keeps headings and focused items clear of the sticky header. */
-    scroll-padding-top: 5.5rem;
-  }
-
   body {
     @apply bg-paper font-sans text-ink antialiased;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
   }
 }
 

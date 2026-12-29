@@ -1,10 +1,9 @@
 const base =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control px-5 text-[15px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-50'
+  'engage sweep inline-flex min-h-13 cursor-pointer items-center justify-center gap-2.5 rounded-control border-2 px-6 text-[17px] font-semibold whitespace-nowrap active:scale-97 disabled:pointer-events-none disabled:opacity-60'
 
 const variants = {
-  primary: 'border border-cobalt bg-cobalt text-white hover:brightness-90',
-  secondary: 'border border-control bg-surface text-ink hover:bg-tint',
-  text: 'text-accent hover:text-ink',
+  primary: 'border-brand bg-brand text-white [--sweep:var(--color-brand-strong)] engaged:border-brand-strong',
+  secondary: 'border-ink text-ink [--sweep:var(--color-ink)] engaged:text-paper',
 }
 
 // Renders a link when it has an href (it goes somewhere), otherwise a button (it does something).

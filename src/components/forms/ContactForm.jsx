@@ -82,7 +82,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} onChange={handleChange} aria-label={t.form.label} className="flex flex-col gap-4 rounded-control bg-paper p-5 text-ink md:p-7">
+    <form noValidate onSubmit={handleSubmit} onChange={handleChange} aria-label={t.form.label} className="light-card flex min-w-0 flex-col gap-5 rounded-control bg-paper p-5.5 text-ink lg:p-9">
       {fields.map(({ name, ...field }) => (
         <Field
           key={name}
@@ -100,11 +100,11 @@ export default function ContactForm() {
       {/* Hidden from people. Bots fill it in, and Formspree then drops the message. */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-      <Button type="submit" disabled={status === 'sending'} className="min-h-13!">
+      <Button type="submit" disabled={status === 'sending'}>
         {profile.formspreeId ? t.form.send : t.form.openApp}
       </Button>
 
-      <p role="status" className={`text-sm empty:-mt-4 ${status === 'failed' ? 'text-danger' : 'text-slate'}`}>
+      <p role="status" className={`text-sm empty:-mt-5 ${status === 'failed' ? 'text-danger' : 'text-slate'}`}>
         {messages[status]}
       </p>
     </form>

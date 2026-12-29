@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { sectionIds } from '../../data/navigation.js'
+import { navIds } from '../../data/navigation.js'
 import { useLanguage } from '../../i18n/language.js'
-import { CloseIcon, MenuIcon } from '../ui/icons.jsx'
+import Button from '../ui/Button.jsx'
+import { ChevronIcon, CloseIcon, MailIcon, MenuIcon } from '../ui/icons.jsx'
+import ThemeSwitch from './ThemeSwitch.jsx'
 
-export default function MobileMenu({ active }) {
+export default function MobileMenu({ active, theme, setTheme }) {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
@@ -44,7 +46,7 @@ export default function MobileMenu({ active }) {
       <button
         ref={toggleRef}
         type="button"
-        className="flex size-11 cursor-pointer items-center justify-center rounded-control hover:bg-tint"
+        className="engage -me-2 flex size-11 cursor-pointer items-center justify-center rounded-lg transition-colors engaged:bg-tint"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.header.closeMenu : t.header.openMenu}
@@ -53,20 +55,41 @@ export default function MobileMenu({ active }) {
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
 
+      {/* Dims the page. A press on it closes the menu. */}
+      {open && <div aria-hidden="true" className="menu-shade fixed inset-x-0 top-17 bottom-0 bg-black/50" onClick={() => setOpen(false)} />}
+
       {/* `hidden` removes closed links from view and from the keyboard order. */}
-      <nav id="mobile-menu" aria-label={t.header.mobile} hidden={!open} className="absolute inset-x-0 top-full z-10 border-b border-mist bg-surface px-5 py-2 shadow-lg">
-        {sectionIds.map((id) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={active === id ? 'location' : undefined}
-            className="flex min-h-11 items-center font-semibold aria-[current]:text-accent"
-            onClick={() => setOpen(false)}
-          >
-            {t.nav[id]}
-          </a>
-        ))}
-      </nav>
+      <div id="mobile-menu" hidden={!open} className="menu-panel absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-mist bg-paper shadow-xl">
+        <div className="container-page flex flex-col gap-6 pt-3 pb-6 md:pb-3">
+          <nav aria-label={t.header.mobile}>
+            <ul className="divide-y divide-mist">
+              {navIds.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={active === id ? 'location' : undefined}
+                    className="display group flex min-h-15 items-center justify-between font-heading text-xl font-bold tracking-[-0.02em] transition-colors aria-[current]:text-accent engaged:text-accent"
+                    onClick={() => setOpen(false)}
+                  >
+                    {t.nav[id]}
+                    <span className="text-slate group-aria-[current]:text-accent rtl:-scale-x-100">
+                      <ChevronIcon />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* From 768px up, the header itself has these two. */}
+          <div className="flex flex-col gap-6 md:hidden">
+            <ThemeSwitch theme={theme} setTheme={setTheme} />
+            <Button href="#contact" className="w-full" onClick={() => setOpen(false)}>
+              <MailIcon /> {t.nav.contact}
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
