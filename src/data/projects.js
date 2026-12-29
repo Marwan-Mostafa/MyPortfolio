@@ -112,10 +112,10 @@ export const projects = [
     id: 'digitalbank',
     name: 'Digitalbank',
     description: {
-      en: 'A digital bank landing page, from a Frontend Mentor challenge.',
-      ar: 'صفحة هبوط لبنك رقمي، من تحديات Frontend Mentor.',
+      en: 'A landing page for a digital bank, matched to the phone and desktop designs of a Frontend Mentor challenge, with a phone menu and a validated invite form. The form is a demo.',
+      ar: 'صفحة هبوط لبنك رقمي مطابقة لتصميمي الهاتف والحاسوب في تحدي Frontend Mentor، بقائمة للهاتف ونموذج طلب دعوة يتحقق من المدخلات. النموذج تجريبي.',
     },
-    stack: ['HTML5', 'Tailwind CSS'],
+    stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     image: digitalbank,
     demoUrl: 'https://marwan-mostafa.github.io/digitalbank-landing-page-master/',
     codeUrl: 'https://github.com/Marwan-Mostafa/digitalbank-landing-page-master',
