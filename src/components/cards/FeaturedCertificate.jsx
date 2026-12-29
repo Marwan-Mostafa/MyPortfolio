@@ -1,7 +1,6 @@
-import Button from '../ui/Button.jsx'
-import Card from '../ui/Card.jsx'
-import { ExternalIcon } from '../ui/icons.jsx'
 import { useLanguage } from '../../i18n/language.js'
+import Button from '../ui/Button.jsx'
+import { ExternalIcon } from '../ui/icons.jsx'
 
 export default function FeaturedCertificate({ certificate }) {
   const { t, pick } = useLanguage()
@@ -10,20 +9,19 @@ export default function FeaturedCertificate({ certificate }) {
   const linkLabel = t.certificates[kind]
 
   return (
-    <Card as="article" className="flex flex-col md:flex-row">
-      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${linkLabel}: ${name}`} className="flex min-w-0 items-center justify-center bg-tint p-4 md:w-80 md:shrink-0">
-        <img src={image} alt={t.certificates.alt(name)} width="800" height="450" loading="lazy" className="h-auto w-full max-w-80" />
-      </a>
-
-      <div className="flex flex-col items-start justify-center gap-2 p-5 md:flex-1 md:px-8">
-        <h3 className="font-heading text-[22px] leading-tight font-extrabold">{name}</h3>
-        <p className="leading-relaxed text-slate">
-          {pick(description)} <bdi>{provider}</bdi>{pick({ en: ', ', ar: '، ' })}{pick(date)}.
-        </p>
-        <Button href={url} external aria-label={`${linkLabel}: ${name}`}>
-          {linkLabel} <ExternalIcon />
-        </Button>
+    <article className="flex min-w-0 flex-col items-start gap-4">
+      <div className="w-full bg-tint p-5.5 lg:p-10">
+        <img src={image} alt={t.certificates.alt(name)} width="800" height="450" loading="lazy" className="block h-auto w-full" />
       </div>
-    </Card>
+      <h3 className="mt-2 font-heading text-[26px] leading-tight font-bold tracking-[-0.02em] lg:text-[32px]">{name}</h3>
+      <p className="text-lg leading-relaxed text-pretty text-slate">
+        {pick(description)} <bdi>{provider}</bdi>
+        {pick({ en: ', ', ar: '، ' })}
+        {pick(date)}.
+      </p>
+      <Button href={url} external aria-label={`${linkLabel}: ${name}`}>
+        {linkLabel} <ExternalIcon />
+      </Button>
+    </article>
   )
 }

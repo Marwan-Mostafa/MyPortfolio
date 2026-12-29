@@ -1,19 +1,24 @@
 import { profile } from '../../data/profile.js'
 import { useLanguage } from '../../i18n/language.js'
+import { ArrowUpIcon } from '../ui/icons.jsx'
+import TextLink from '../ui/TextLink.jsx'
+import ProfileLinks from './ProfileLinks.jsx'
 
 export default function Footer() {
   const { t } = useLanguage()
+
   return (
-    <footer className="border-t border-white/15 bg-panel text-on-panel">
-      <div className="mx-auto flex max-w-290 flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm lg:px-10">
-        <span>
+    <footer className="bg-footer text-white">
+      <div className="container-page">
+        <ProfileLinks />
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5.5">
           <bdi>
             © {new Date().getFullYear()} {profile.name}
           </bdi>
-        </span>
-        <a href="#top" className="inline-flex min-h-11 items-center text-white underline underline-offset-4 focus-visible:outline-white">
-          {t.footer.top}
-        </a>
+          <TextLink href="#top" after={<ArrowUpIcon />} className="text-base">
+            {t.footer.top}
+          </TextLink>
+        </div>
       </div>
     </footer>
   )

@@ -1,30 +1,22 @@
 import ContactForm from '../components/forms/ContactForm.jsx'
+import TextLink from '../components/ui/TextLink.jsx'
 import { profile } from '../data/profile.js'
 import { useLanguage } from '../i18n/language.js'
 
-const link = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-on-panel focus-visible:outline-white'
-
 export default function Contact() {
   const { t } = useLanguage()
+
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-panel text-white">
-      <div className="mx-auto grid max-w-290 gap-12 px-5 py-18 md:grid-cols-2 lg:px-10">
-        <div className="flex min-w-0 flex-col items-start gap-4.5">
-          <h2 id="contact-title" className="font-heading text-[clamp(34px,4vw,48px)] leading-tight font-bold tracking-tight text-balance">
+      <div className="container-page grid gap-10 py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20 lg:py-30">
+        <div className="flex min-w-0 flex-col items-start gap-5">
+          <h2 id="contact-title" className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-balance rtl:leading-[1.3]">
             {t.contact.title}
           </h2>
-          <p className="text-lg leading-relaxed text-on-panel">{t.contact.text}</p>
-          <a dir="ltr" href={`mailto:${profile.email}`} className={`${link} max-w-full text-lg break-all md:text-xl`}>
+          <p className="text-xl leading-relaxed">{t.contact.text}</p>
+          <TextLink dir="ltr" href={`mailto:${profile.email}`} className="max-w-full font-heading text-[clamp(1.0625rem,1.8vw,1.625rem)] font-bold! tracking-[-0.02em]">
             {profile.email}
-          </a>
-          <div className="flex gap-7">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}>
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
-              LinkedIn
-            </a>
-          </div>
+          </TextLink>
         </div>
 
         <ContactForm />
