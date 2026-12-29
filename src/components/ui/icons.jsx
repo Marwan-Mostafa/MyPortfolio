@@ -52,6 +52,12 @@ export const SunIcon = () => (
   </Icon>
 )
 
+export const ChevronIcon = () => (
+  <Icon>
+    <path d="m9 5 7 7-7 7" />
+  </Icon>
+)
+
 export const MenuIcon = () => (
   <Icon size={22}>
     <path d="M4 7h16M4 12h16M4 17h16" />
@@ -84,21 +90,6 @@ export const ReactIcon = () => (
     <ellipse cx="12" cy="12" rx="10" ry="4" />
     <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
     <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
-  </Icon>
-)
-
-export const ServerIcon = () => (
-  <Icon size={22}>
-    <rect x="3" y="4" width="18" height="7" rx="2" />
-    <rect x="3" y="13" width="18" height="7" rx="2" />
-    <path d="M7 7.5h.01M7 16.5h.01" />
-  </Icon>
-)
-
-export const CheckIcon = () => (
-  <Icon size={22}>
-    <rect x="3" y="3" width="18" height="18" rx="2" />
-    <path d="m8 12 3 3 5-6" />
   </Icon>
 )
 

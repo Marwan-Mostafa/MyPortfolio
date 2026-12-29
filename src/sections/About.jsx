@@ -1,4 +1,4 @@
-import { BracesIcon, BranchIcon, CheckIcon, LayoutIcon, ReactIcon, ServerIcon } from '../components/ui/icons.jsx'
+import { BracesIcon, BranchIcon, LayoutIcon, ReactIcon } from '../components/ui/icons.jsx'
 import { profile } from '../data/profile.js'
 import { skillGroups } from '../data/skills.js'
 import { useLanguage } from '../i18n/language.js'
@@ -7,8 +7,6 @@ const icons = {
   layout: LayoutIcon,
   braces: BracesIcon,
   react: ReactIcon,
-  server: ServerIcon,
-  check: CheckIcon,
   branch: BranchIcon,
 }
 

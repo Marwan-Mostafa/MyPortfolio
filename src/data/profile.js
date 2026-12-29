@@ -12,8 +12,8 @@ export const profile = {
     ar: 'أهتم بطريقة عمل الواجهة بقدر اهتمامي بشكلها.',
   },
   about: {
-    en: 'Clear structure, reusable components, and attention to performance and accessibility. I completed the ALX Africa software engineering programme with a back-end specialisation.',
-    ar: 'بنية واضحة، ومكوّنات قابلة لإعادة الاستخدام، وعناية بالأداء وسهولة الوصول. أتممت برنامج هندسة البرمجيات من ALX Africa بتخصص في الواجهة الخلفية.',
+    en: 'Clear structure, reusable components, and attention to performance and accessibility. I completed the ALX Africa software engineering programme, and kept my focus on front-end development throughout.',
+    ar: 'بنية واضحة، ومكوّنات قابلة لإعادة الاستخدام، وعناية بالأداء وسهولة الوصول. أتممت برنامج هندسة البرمجيات من ALX Africa، وكان تركيزي طواله على تطوير الواجهات الأمامية.',
   },
   portrait,
   email: 'marwan.mf.tech@gmail.com',
