@@ -1,0 +1,79 @@
+/*
+  The hero portrait. HeroPortrait.jsx sets --x and --y (-1 to 1, from the middle) and --at (the
+  pointer's place). --engaged comes from `.engage` in interactions.css.
+*/
+@layer components {
+  .portrait {
+    --x: 0;
+    --y: 0;
+    --at: 50% 60%;
+    perspective: 1000px;
+
+    &[data-live] {
+      --engaged: 1;
+    }
+  }
+
+  /* The layer leans away from the pointer, and the photo towards it, which gives the depth. */
+  .portrait-layer {
+    transform: translateX(calc(var(--x) * -14px)) rotateX(calc(var(--y) * -5deg)) rotateY(calc(var(--x) * 9deg));
+    transform-origin: bottom;
+    transition: transform 0.45s var(--ease-glide);
+
+    /* A design canvas, with its dot grid, opens from the pointer. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(rgb(255 255 255 / 0.38) 1.5px, transparent 2px) 0 0 / 24px 24px,
+        linear-gradient(160deg, var(--color-frame), var(--color-brand) 55%, var(--color-brand-strong));
+      clip-path: circle(calc(var(--engaged, 0) * 150%) at var(--at));
+      transition: clip-path 0.8s var(--ease-glide);
+    }
+
+    /* A second outline steps out from the first. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(var(--engaged, 0) * -18px);
+      border: 2px dashed var(--color-frame);
+      opacity: var(--engaged, 0);
+      transition:
+        inset 0.6s var(--ease-glide),
+        opacity 0.3s;
+    }
+  }
+
+  .portrait-handle {
+    z-index: 1;
+    scale: calc(1 + var(--engaged, 0) * 0.5);
+    rotate: calc(var(--engaged, 0) * 90deg);
+    transition:
+      scale 0.45s var(--ease-glide),
+      rotate 0.45s var(--ease-glide);
+  }
+
+  /* It grows from its bottom edge, so the photo always stands on the end of the section. */
+  .portrait-photo {
+    transform: translateX(calc(var(--x) * 12px)) scale(calc(1 + var(--engaged, 0) * 0.045));
+    transform-origin: bottom;
+    transition: transform 0.45s var(--ease-glide);
+  }
+}
+
+/* The canvas still appears, but nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .portrait-layer,
+  .portrait-photo,
+  .portrait-handle {
+    transform: none;
+    rotate: none;
+    scale: none;
+  }
+
+  .portrait-layer::before,
+  .portrait-layer::after {
+    transition: none;
+  }
+}
