@@ -18,8 +18,8 @@ export const strings = {
     theme: { label: 'Appearance', light: 'Light mode', dark: 'Dark mode' },
     search: { title: 'Search', placeholder: 'Search sections, projects and links', empty: 'Nothing matches.', close: 'Close search', email: 'Email me', kinds: { section: 'Section', project: 'Project', link: 'Link', setting: 'Setting' } },
     hero: { work: 'See my work', cv: 'Download CV', portrait: 'Portrait of Marwan Mostafa',
-      greeting: { morning: 'Good morning, and welcome!', afternoon: 'Good afternoon, and welcome!', evening: 'Good evening, and welcome!' },
-      welcome: 'I’m Marwan. Bring me a design, and I’ll make it work on every screen.',
+      greeting: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' },
+      welcome: 'Welcome to my portfolio.',
     },
     work: {
       title: 'Selected work',
@@ -76,8 +76,8 @@ export const strings = {
     theme: { label: 'المظهر', light: 'الوضع الفاتح', dark: 'الوضع الداكن' },
     search: { title: 'بحث', placeholder: 'ابحث في الأقسام والمشاريع والروابط', empty: 'لا توجد نتائج.', close: 'إغلاق البحث', email: 'راسلني', kinds: { section: 'قسم', project: 'مشروع', link: 'رابط', setting: 'إعداد' } },
     hero: { work: 'شاهد أعمالي', cv: 'تحميل السيرة الذاتية', portrait: 'صورة Marwan Mostafa',
-      greeting: { morning: 'صباح الخير، أهلًا بك!', afternoon: 'مساء الخير، أهلًا بك!', evening: 'مساء الخير، أهلًا بك!' },
-      welcome: 'أنا مروان. أعطني تصميمًا، وسأجعله يعمل على كل شاشة.',
+      greeting: { morning: 'صباح الخير', afternoon: 'مساء الخير', evening: 'مساء الخير' },
+      welcome: 'أهلًا بك في معرض أعمالي.',
     },
     work: {
       title: 'أعمال مختارة',
