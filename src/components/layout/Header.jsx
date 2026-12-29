@@ -17,7 +17,7 @@ const shortcut = isApple ? '⌘K' : 'Ctrl K'
 
 export default function Header() {
   const { t, pick, toggleLanguage, lang } = useLanguage()
-  const { theme, toggleTheme } = useTheme()
+  const { theme, setTheme, toggleTheme } = useTheme()
   const searchRef = useRef(null)
   const active = useActiveSection(sectionIds)
   const themeLabel = theme === 'dark' ? t.header.toLight : t.header.toDark
@@ -52,7 +52,7 @@ export default function Header() {
             <span lang="en" className="font-heading text-[15px] leading-none font-bold tracking-[-0.02em] lg:text-[17px]">
               {profile.name}
             </span>
-            <span className="hidden text-sm leading-tight text-slate lg:block">{pick(profile.role)}</span>
+            <span className="hidden text-sm leading-tight text-slate md:block">{pick(profile.role)}</span>
           </span>
         </a>
 
@@ -69,45 +69,44 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center lg:gap-1 xl:gap-2">
+        <div className="flex items-center md:gap-1 xl:gap-2">
           <button
             type="button"
-            className={`${control} w-11 gap-2.5 text-ink lg:w-auto lg:border lg:border-mist lg:bg-surface lg:px-3 lg:text-slate lg:engaged:border-frame lg:engaged:text-ink`}
-            aria-label={t.header.search}
+            className={`${control} w-11 gap-2.5 text-ink md:w-auto md:border md:border-mist md:bg-surface md:px-3 md:text-slate md:engaged:border-frame md:engaged:text-ink`}
             aria-keyshortcuts="Control+K Meta+K"
             onClick={openSearch}
           >
             <SearchIcon />
-            <span className="hidden lg:inline">{t.header.search}</span>
-            <kbd dir="ltr" className="hidden rounded-[5px] border border-mist bg-paper px-1.5 py-0.5 font-sans text-[13px] font-semibold text-slate xl:inline">
+            <span className="max-md:sr-only">{t.header.search}</span>
+            <kbd aria-hidden="true" dir="ltr" className="hidden rounded-[5px] border border-mist bg-paper px-1.5 py-0.5 font-sans text-[13px] font-semibold text-slate xl:inline">
               {shortcut}
             </kbd>
           </button>
           <button
             type="button"
             lang={lang === 'ar' ? 'en' : undefined}
-            className={`${control} min-w-11 gap-1.5 font-semibold lg:px-3`}
+            className={`${control} min-w-11 gap-1.5 font-semibold md:px-3`}
             aria-label={t.header.switchLanguage}
             title={t.header.switchLanguage}
             onClick={toggleLanguage}
           >
-            <span className="hidden lg:inline">
+            <span className="hidden md:inline">
               <GlobeIcon />
             </span>
             {t.header.otherLanguage}
           </button>
-          {/* On phones the theme switch is inside the menu. */}
-          <button type="button" className={`${control} w-11 max-lg:hidden`} aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
+          {/* On phones the light and dark switch is inside the menu. */}
+          <button type="button" className={`${control} w-11 max-md:hidden`} aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
           <Button
             href="#contact"
             aria-current={active === 'contact' ? 'location' : undefined}
-            className="ms-1 min-h-11! rounded-lg! px-4! text-base! aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-frame max-lg:hidden!"
+            className="ms-1 min-h-11! rounded-lg! px-4! text-base! aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-frame max-md:hidden!"
           >
             <MailIcon /> {t.nav.contact}
           </Button>
-          <MobileMenu active={active} theme={theme} toggleTheme={toggleTheme} />
+          <MobileMenu active={active} theme={theme} setTheme={setTheme} />
         </div>
       </div>
 

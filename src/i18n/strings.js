@@ -10,11 +10,12 @@ export const strings = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       search: 'Search',
-      toDark: 'Switch to dark theme',
-      toLight: 'Switch to light theme',
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode',
       otherLanguage: 'AR',
       switchLanguage: 'AR, switch to Arabic',
     },
+    theme: { label: 'Appearance', light: 'Light mode', dark: 'Dark mode' },
     search: { title: 'Search', placeholder: 'Search sections, projects and links', empty: 'Nothing matches.', close: 'Close search', email: 'Email me', kinds: { section: 'Section', project: 'Project', link: 'Link', setting: 'Setting' } },
     hero: { work: 'See my work', cv: 'Download CV', portrait: 'Portrait of Marwan Mostafa' },
     work: {
@@ -69,6 +70,7 @@ export const strings = {
       otherLanguage: 'EN',
       switchLanguage: 'EN, switch to English',
     },
+    theme: { label: 'المظهر', light: 'الوضع الفاتح', dark: 'الوضع الداكن' },
     search: { title: 'بحث', placeholder: 'ابحث في الأقسام والمشاريع والروابط', empty: 'لا توجد نتائج.', close: 'إغلاق البحث', email: 'راسلني', kinds: { section: 'قسم', project: 'مشروع', link: 'رابط', setting: 'إعداد' } },
     hero: { work: 'شاهد أعمالي', cv: 'تحميل السيرة الذاتية', portrait: 'صورة Marwan Mostafa' },
     work: {

@@ -32,12 +32,15 @@ export default function useTheme() {
     return () => system.removeEventListener('change', follow)
   }, [])
 
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
+  const chooseTheme = (next) => {
     apply(next)
     save('theme', next)
     setTheme(next)
   }
 
-  return { theme, toggleTheme }
+  return {
+    theme,
+    setTheme: chooseTheme,
+    toggleTheme: () => chooseTheme(theme === 'dark' ? 'light' : 'dark'),
+  }
 }

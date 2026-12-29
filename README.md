@@ -20,7 +20,7 @@ src/
   main.jsx              entry point and font imports
   App.jsx               page layout
   sections/             Hero, Work, About, Certificates, Contact
-  components/layout/    Header, MobileMenu, Footer, ProfileLinks
+  components/layout/    Header, MobileMenu, ThemeSwitch, Footer, ProfileLinks, HeroPortrait
   components/cards/     ProjectCard, ProjectTile, FeaturedCertificate, CourseItem
   components/forms/     ContactForm
   components/search/    SearchDialog
@@ -31,6 +31,7 @@ src/
   hooks/                useTheme, useActiveSection
   styles/index.css      design tokens () and base styles
   styles/interactions.css   hover and keyboard-focus effects
+  styles/portrait.css   the portrait effect in the hero
 ```
 
 ## Projects
@@ -39,7 +40,7 @@ src/
 
 ## Hover effects
 
-Add the class `engage` to a link, a button or a card, then one of `sweep`, `draw`, `bar` or `select` to the part that reacts. They respond to the mouse and to keyboard focus alike, follow the reading direction, and stop moving for visitors who ask for reduced motion. For other styles, use the `engaged:` variant in place of `hover:`.
+Add the class `engage` to a link, a button or a card, then one of `sweep`, `draw`, `bar` or `select` to the part that reacts. They respond to the mouse, to a finger press and to keyboard focus alike, follow the reading direction, and stop moving for visitors who ask for reduced motion. For other styles, use the `engaged:` variant in place of `hover:`.
 
 ## Contact form
 

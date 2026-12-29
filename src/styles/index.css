@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './interactions.css';
+@import './portrait.css';
 
 /*
   Design tokens. Each variable creates Tailwind utilities:
@@ -26,6 +27,8 @@
   /* The selection outline around pictures, and the resting underline. */
   --color-frame: #7f97b3;
   --color-backdrop: #d9e1ea;
+  /* The keyboard focus ring: at least 3:1 on every background, in both themes. */
+  --color-ring: #6787ad;
   /* The dark bands: contact, then footer. */
   --color-panel: #253347;
   --color-footer: #1d2838;
@@ -87,8 +90,10 @@
 
 @layer base {
   html {
-    /* The page stays put behind the search dialog, without shifting sideways. */
+    /* The page stays put behind the search dialog and the phone menu, without shifting sideways. */
     scrollbar-gutter: stable;
+    /* Links and buttons have their own pressed look, so drop the grey flash. */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     /* The height of the sticky header, so sections start right below it. */
     scroll-padding-top: 4.25rem;
@@ -98,7 +103,7 @@
     }
   }
 
-  html:has(dialog[open]) {
+  html:has(dialog[open], #mobile-menu:not([hidden])) {
     overflow: hidden;
   }
 
@@ -123,7 +128,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-frame);
+    outline: 3px solid var(--color-ring);
     outline-offset: 3px;
   }
 }

@@ -1,8 +1,8 @@
 /*
-  Hover and keyboard-focus feedback, in one place.
+  Hover, touch and keyboard-focus feedback, in one place.
 
-  An element with `.engage` sets --engaged to 1 while the pointer is over it or the keyboard
-  focuses it, and back to 0 after. Everything below reads that one number:
+  An element with `.engage` sets --engaged to 1 while the mouse is over it, a finger presses it
+  or the keyboard focuses it, and back to 0 after. Everything below reads that one number:
 
   .sweep   a colour (--sweep) slides across a button
   .draw    a line is drawn under a link's text
@@ -11,10 +11,16 @@
   .icon    an icon moves the way its meaning suggests (see components/ui/Icon.jsx)
 */
 
-/* `engaged:` works like `hover:`, plus the keyboard, and never sticks after a tap on a touch screen. */
+/* `engaged:` works like `hover:`, plus the keyboard. Touch screens have no hover, and would keep it
+   on after a tap, so there it follows the press instead. */
 @custom-variant engaged {
   @media (hover: hover) {
     &:hover {
+      @slot;
+    }
+  }
+  @media (hover: none) {
+    &:active {
       @slot;
     }
   }
@@ -42,6 +48,12 @@
     --origin: var(--end);
 
     @variant engaged {
+      --engaged: 1;
+      --origin: var(--start);
+    }
+
+    /* A card also reacts when the keyboard reaches a link inside it. */
+    &:has(:focus-visible) {
       --engaged: 1;
       --origin: var(--start);
     }
@@ -147,6 +159,50 @@
         fill: var(--brand-fill);
       }
     }
+  }
+}
+
+/* The phone menu slides out from under the header. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel:not([hidden]) {
+    animation: menu-open 0.28s var(--ease-glide);
+  }
+
+  .menu-shade {
+    animation: menu-shade 0.28s;
+  }
+}
+
+@keyframes menu-open {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 -2rem);
+  }
+}
+
+@keyframes menu-shade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A tap is short, so on touch screens the effects answer faster. Figma's mark is always in colour there. */
+@media (hover: none) {
+  .engage,
+  .sweep,
+  .sweep::before,
+  .draw,
+  .bar::after,
+  .select::after,
+  .select img,
+  .icon {
+    transition-duration: 0.16s;
+  }
+
+  .figma-mark path {
+    fill: var(--brand-fill);
   }
 }
 
